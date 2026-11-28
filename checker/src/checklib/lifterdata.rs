@@ -7,7 +7,7 @@ use toml::de;
 
 use std::error::Error;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use crate::Report;
 
@@ -19,6 +19,12 @@ pub struct LifterDataCheckResult {
 
 #[derive(Debug)]
 pub struct LifterData {
+    /// The path to the `lifter-data/` directory.
+    ///
+    /// This is stored so that unrelated passes can inspect the lifter-data/ files themselves,
+    /// particularly for data that isn't worth storing long-term, like name corrections.
+    path: PathBuf,
+
     /// Map from `Username` to `UsernameData`.
     map: FxHashMap<Username, UsernameData>,
 }
@@ -51,6 +57,11 @@ pub struct UsernameData {
 }
 
 impl LifterData {
+    /// Returns the base path for the `lifter-data/` directory.
+    pub fn base_path(&self) -> &Path {
+        &self.path
+    }
+
     /// Returns lifter data for the given username.
     pub fn get(&self, u: &Username) -> Option<&UsernameData> {
         self.map.get(u)
@@ -364,6 +375,7 @@ fn check_name_disambiguation(
 pub fn check_lifterdata(reader: &csv::ReaderBuilder, lifterdir: &Path) -> LifterDataCheckResult {
     let mut reports: Vec<Report> = vec![];
     let mut data = LifterData {
+        path: lifterdir.to_path_buf(),
         map: Default::default(),
     };
 

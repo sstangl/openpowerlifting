@@ -7,6 +7,7 @@ mod bodyweight;
 mod disambiguations;
 mod duplicates;
 mod name;
+mod name_corrections;
 mod privacy;
 mod sex;
 mod socials;
@@ -62,6 +63,7 @@ pub fn check(
     let mut reports_privacy: Vec<Report> = Vec::new();
     let mut reports_dis: Vec<Report> = Vec::new();
     let mut reports_socials: Vec<Report> = Vec::new();
+    let mut reports_name_corrections: Vec<Report> = Vec::new();
 
     // Execute checks in parallel.
     rayon::scope(|s| {
@@ -76,6 +78,14 @@ pub fn check(
             s.spawn(|_| privacy::check_privacy_all(entrymap, lifterdata, &mut reports_privacy));
             s.spawn(|_| socials::check_socials_all(entrymap, lifterdata, &mut reports_socials));
             s.spawn(|_| {
+                name_corrections::check_name_corrections(
+                    entrymap,
+                    meetdata,
+                    lifterdata,
+                    &mut reports_name_corrections,
+                )
+            });
+            s.spawn(|_| {
                 disambiguations::check_disambiguations_all(entrymap, lifterdata, &mut reports_dis)
             });
         }
@@ -88,5 +98,6 @@ pub fn check(
     reports.append(&mut reports_privacy);
     reports.append(&mut reports_dis);
     reports.append(&mut reports_socials);
+    reports.append(&mut reports_name_corrections);
     reports
 }
