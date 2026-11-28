@@ -9,6 +9,7 @@ mod duplicates;
 mod name;
 mod privacy;
 mod sex;
+mod socials;
 
 /// Return type for consistency check functions.
 pub enum ConsistencyResult {
@@ -60,6 +61,7 @@ pub fn check(
     let mut reports_dup: Vec<Report> = Vec::new();
     let mut reports_privacy: Vec<Report> = Vec::new();
     let mut reports_dis: Vec<Report> = Vec::new();
+    let mut reports_socials: Vec<Report> = Vec::new();
 
     // Execute checks in parallel.
     rayon::scope(|s| {
@@ -72,6 +74,7 @@ pub fn check(
         // The checks below require the full meet-data tree.
         if !is_partial {
             s.spawn(|_| privacy::check_privacy_all(entrymap, lifterdata, &mut reports_privacy));
+            s.spawn(|_| socials::check_socials_all(entrymap, lifterdata, &mut reports_socials));
             s.spawn(|_| {
                 disambiguations::check_disambiguations_all(entrymap, lifterdata, &mut reports_dis)
             });
@@ -84,5 +87,6 @@ pub fn check(
     reports.append(&mut reports_dup);
     reports.append(&mut reports_privacy);
     reports.append(&mut reports_dis);
+    reports.append(&mut reports_socials);
     reports
 }

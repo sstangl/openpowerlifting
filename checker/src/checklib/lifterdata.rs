@@ -248,6 +248,8 @@ fn check_social_instagram(
 
     let mut rdr = reader.from_path(&report.path)?;
 
+    // TODO: Optionally, check for duplicate Instagrams, though rare.
+
     for (rownum, result) in rdr.deserialize().enumerate() {
         // Text editors are one-indexed, and the header line was skipped.
         let line = (rownum as u64) + 2;

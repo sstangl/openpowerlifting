@@ -1,4 +1,4 @@
-//! Checks for Sex consistency errors.
+//! Checks for privacy data consistency errors.
 
 use crate::{EntryMap, LifterData, Report};
 
