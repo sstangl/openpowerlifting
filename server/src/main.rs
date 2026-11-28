@@ -524,7 +524,7 @@ fn default_search_rankings_api(
 #[get("/")]
 fn dev_main() -> Template {
     let dummy: HashMap<String, String> = HashMap::new();
-    Template::render("dev/checker", dummy)
+    Template::render("dev/checker.html", dummy)
 }
 
 /// Handles POST requests for getting data checked.
