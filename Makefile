@@ -87,5 +87,6 @@ clean:
 	rm -rf '${MEETDATADIR}/thspa/__pycache__'
 	rm -rf '${MEETDATADIR}/usapl/__pycache__'
 	rm -rf '${MEETDATADIR}/wrpf/__pycache__'
+	rm -rf .ruff_cache
 	$(MAKE) -C server clean
 	rm -rf target
