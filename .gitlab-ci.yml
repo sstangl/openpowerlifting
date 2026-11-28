@@ -47,8 +47,6 @@ build-checker-image:
           - "**/*.rs"
           - "**/Cargo.toml"
           - "Cargo.*"
-          - "scripts/oplcsv.py" # Support library for check-lifter-data.
-          - "tests/check-lifter-data" # This code should eventually be rewritten into the checker.
 
 ###########################################################
 # Check-stage jobs.
@@ -65,7 +63,6 @@ run-checker:
     - cd ${CI_PROJECT_DIR}
   script:
     - checker --project-root ${CI_PROJECT_DIR} --timing --allow-crlf
-    - tests/check-lifter-data
   rules:
     # Build on any branch off main. This explicitly allows for checks to run prior to MR creation.
     # We want this to also work in forks, so we don't use $CI_PIPELINE_SOURCE.

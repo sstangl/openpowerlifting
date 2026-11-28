@@ -7,8 +7,8 @@
 # in this repo's .gitattributes file.
 #
 # That means that running this program on Windows will report a ton of false
-# positives. It's mostly useful for CI, which uses Ubuntu, and for developers
-# using macOS, Linux, or another similar operating system.
+# positives. It's mostly useful for CI, which uses Alpine Linux, and for
+# developers using macOS, Linux, or another similar operating system.
 #
 
 FOUND_ERROR=0

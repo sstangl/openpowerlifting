@@ -43,7 +43,6 @@ server: csv
 .PHONY: check
 check:
 	tests/check --timing
-	tests/check-lifter-data
 
 # Checks all the CSV files, but additionally validate the Python scripts too
 .PHONY: check-all
