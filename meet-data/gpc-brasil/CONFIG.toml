@@ -34,7 +34,19 @@
     f7074 = {name ="F 70-74", min=70, max=74, sex="F", equipment = ["Raw","Wraps"]}
     m7579 = {name ="M 75-79", min=75, max=79, sex="M", equipment = ["Raw","Wraps"]}
     f7579 = {name ="F 75-79", min=75, max=79, sex="F", equipment = ["Raw","Wraps"]}
+    m8084 = {name ="M 80-84", min=80, max=84, sex="M", equipment = ["Raw","Wraps"]}
     m80 = {name ="M 80+", min=80, max=99, sex="M", equipment = ["Raw","Wraps"]}
+    fn = {name ="FN", min=0, max=999, sex="F", equipment = ["Raw","Wraps"]} # Novice
+    mn = {name ="MN", min=0, max=999, sex="M", equipment = ["Raw","Wraps"]} # Novice
+    fnt1 = {name ="FNT 13-15", min=13, max=15, sex="F", equipment = ["Raw","Wraps"]} # Novice Teen 1
+    fnt3 = {name ="FNT 18-19", min=18, max=19, sex="F", equipment = ["Raw","Wraps"]} # Novice Teen 3
+    mnt2 = {name ="MNT 16-17", min=16, max=17, sex="M", equipment = ["Raw","Wraps"]} # Novice Teen 2
+    mnt3 = {name ="MNT 18-19", min=18, max=19, sex="M", equipment = ["Raw","Wraps"]} # Novice Teen 3
+    mnj = {name ="MNJ", min=20, max=23, sex="M", equipment = ["Raw","Wraps"]} # Novice Juniors
+    mnm1 = {name ="MN 40-44", min=40, max=44, sex="M", equipment = ["Raw","Wraps"]} # Novice Masters 1
+    fnm2 = {name ="FN 45-49", min=45, max=49, sex="F", equipment = ["Raw","Wraps"]} # Novice Masters 2
+    mnm2 = {name ="MN 45-49", min=45, max=49, sex="M", equipment = ["Raw","Wraps"]} # Novice Masters 2
+    fnm4 = {name ="FN 55-59", min=55, max=59, sex="F", equipment = ["Raw","Wraps"]} # Novice Masters 4
 
     m4080 = {name ="M 40-80", min=40, max=80, sex="M", equipment = ["Raw","Wraps"]}
     f4080 = {name ="F 40-80", min=40, max=80, sex="F", equipment = ["Raw","Wraps"]}
