@@ -43,7 +43,7 @@ install.Unix.sh
 core
 
 # Temporary files.
-/server/probebot/*.tmp
+*.tmp
 *.lnk
 *.swp
 *.swo
