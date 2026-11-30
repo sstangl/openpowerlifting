@@ -234,6 +234,7 @@
     mm6crabpu = {name ="M_MCR_6_ABPU",min=65,max=69,equipment=["Raw","Wraps"],sex="M",tested="Yes"}
     mm6sabpu = {name ="M_MES_6_ABPU",min=65,max=69,equipment="Single-ply",sex="M",tested="Yes"}
     mm6mabpu = {name ="M_MEM_6_ABPU",min=65,max=69,equipment=["Multi-ply","Unlimited"],sex="M",tested="Yes"}
+    mm6uabpu = {name ="M_MEU_6_ABPU",min=65,max=69,equipment="Unlimited",sex="M",tested="Yes"}
     mm7rabpu = {name ="M_MR_7_ABPU",min=70,max=74,equipment="Raw",sex="M",tested="Yes"}
     mm7crabpu = {name ="M_MCR_7_ABPU",min=70,max=74,equipment=["Raw","Wraps"],sex="M",tested="Yes"}
     mm7sabpu = {name ="M_MES_7_ABPU",min=70,max=74,equipment="Single-ply",sex="M",tested="Yes"}
