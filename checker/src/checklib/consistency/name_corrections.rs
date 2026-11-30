@@ -35,72 +35,67 @@ pub fn check_name_corrections(
     // Remembers encountered names, in order to detect duplicates.
     let mut nameset = rustc_hash::FxHashSet::<String>::default();
 
-    for (lineres, lineno) in buf_reader.lines().zip(1_u32..) {
+    for (lineres, lineno) in buf_reader.lines().zip(1_u64..) {
         let line = match lineres {
             Ok(line) => line,
             Err(err) => {
-                let msg = format!("error reading line {lineno}: {err}");
-                report.error(&msg);
+                let msg = format!("read error: {err}");
+                report.error_on(lineno, &msg);
                 continue;
             }
         };
 
         // Get the correct name, which is the first comma-separated value.
         let Some((correct_name, rest)) = line.split_once(',') else {
-            let msg = format!("Line {lineno}: no comma found, line looks malformed");
-            report.error(&msg);
+            let msg = format!("no comma found, line looks malformed");
+            report.error_on(lineno, &msg);
             continue;
         };
         if has_whitespace_errors(correct_name) {
-            let msg = format!("Line {lineno}: whitespace error in '{correct_name}'");
-            report.error(&msg);
+            let msg = format!("whitespace error in '{correct_name}'");
+            report.error_on(lineno, &msg);
         }
 
         // That correct name should appear as-is in the database, even with auto-disabiguation.
         let correct_username = match opltypes::Username::from_name(correct_name) {
             Ok(username) => username,
             Err(err) => {
-                let msg =
-                    format!("Line {lineno}: could not make username from '{correct_name}': {err}");
-                report.error(&msg);
+                let msg = format!("could not make username from '{correct_name}': {err}");
+                report.error_on(lineno, &msg);
                 continue;
             }
         };
         let Some(entries) = entrymap.get(&correct_username) else {
-            let msg =
-                format!("Line {lineno}: Lifter '{correct_name}' does not appear in meet-data");
-            report.warning(&msg);
+            let msg = format!("Lifter '{correct_name}' does not appear in meet-data");
+            report.warning_on(lineno, &msg);
             continue;
         };
         // The name is already enforced to have consistent spelling across all entries by the name consistency pass.
         if let Some(ei) = entries.iter().next() {
             let meetdata_name = &meetdata.entry(*ei).name;
             if meetdata_name != correct_name {
-                let msg = format!(
-                    "Line {lineno}: Lifter '{correct_name}' appears as '{meetdata_name}' in meet-data",
-                );
-                report.warning(&msg);
+                let msg =
+                    format!("Lifter '{correct_name}' appears as '{meetdata_name}' in meet-data");
+                report.warning_on(lineno, &msg);
             }
         }
 
         if nameset.contains(correct_name) {
-            let msg =
-                format!("Line {lineno}: Name '{correct_name}' appears multiple times in the file");
-            report.error(&msg);
+            let msg = format!("name '{correct_name}' appears multiple times in the file");
+            report.error_on(lineno, &msg);
         }
         nameset.insert(correct_name.to_string());
 
         for typo_name in rest.split(',') {
             if has_whitespace_errors(typo_name) {
-                let msg = format!("Line {lineno}: whitespace error in '{typo_name}'");
-                report.error(&msg);
+                let msg = format!("whitespace error in '{typo_name}'");
+                report.error_on(lineno, &msg);
             }
             let typo_username = match opltypes::Username::from_name(typo_name) {
                 Ok(username) => username,
                 Err(err) => {
-                    let msg =
-                        format!("Line {lineno}: could not make username from '{typo_name}': {err}");
-                    report.error(&msg);
+                    let msg = format!("could not make username from '{typo_name}': {err}");
+                    report.error_on(lineno, &msg);
                     continue;
                 }
             };
@@ -110,18 +105,15 @@ pub fn check_name_corrections(
                 if let Some(ei) = entries.iter().next() {
                     let meetdata_name = &meetdata.entry(*ei).name;
                     if meetdata_name == typo_name {
-                        let msg = format!(
-                            "Line {lineno}: Run `scripts/standardize-names` to apply name corrections",
-                        );
-                        report.warning(&msg);
+                        let msg = "run `scripts/standardize-names` to apply name corrections";
+                        report.warning_on(lineno, &msg);
                     }
                 }
             }
 
             if nameset.contains(typo_name) {
-                let msg =
-                    format!("Line {lineno}: Name '{typo_name}' appears multiple times in the file");
-                report.error(&msg);
+                let msg = format!("name '{typo_name}' appears multiple times in the file");
+                report.error_on(lineno, &msg);
             }
             nameset.insert(typo_name.to_string());
         }
