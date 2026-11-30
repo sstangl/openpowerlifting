@@ -32,3 +32,5 @@
 
 
 [exemptions]
+    2608 = ["ExemptWeightClassConsistency","ExemptDivision"] # Grand Prix Slovakia - no weightclasses, special divisions used
+    
