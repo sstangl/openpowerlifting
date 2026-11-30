@@ -42,4 +42,7 @@
     sex = "F"
 
 [exemptions]
+    1301 = ["ExemptWeightClassConsistency"] # SELL Games weight classes
+    2202 = ["ExemptWeightClassConsistency"] # SELL Games weight classes
+    2601 = ["ExemptWeightClassConsistency"] # SELL Games weight classes
     0102 = ["ExemptWeightClassConsistency"]
