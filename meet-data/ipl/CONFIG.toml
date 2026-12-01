@@ -69,6 +69,11 @@
     old_masters_70_79 = {name = "Masters 70-79", min = 70, max = 79}
     old_masters_60p = {name = "Masters 60+", min = 60, max = 999}
 
+    j15_19 = {name="J15-19", min=15, max=19}
+    j15_19t = {name="J15-19T", min=15, max=19, tested="Yes"}
+    m85p = {name="M85+", min=85, max=999}
+    m85pt = {name="M85+T", min=85, max=999, tested="Yes"}
+
     highschool_frosh_soph = {name = "Frosh/Soph", min = 14.5, max = 16}
     highschool_frosh_soph_jv = {name = "Frosh/Soph Junior Varsity", min = 14.5, max = 16}
     highschool_junior_senior = {name = "Junior/Senior", min = 15.5, max = 18}

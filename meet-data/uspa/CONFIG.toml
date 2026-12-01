@@ -86,6 +86,9 @@
     juniors_16_18 = {name = "Juniors 16-18", min = 16, max = 18}
     juniors_16_19 = {name = "Juniors 16-19", min = 16, max = 19}
     juniors_19_23 = {name = "Juniors 19-23", min = 19, max = 23}
+    j15_19 = {name = "J15-19", min = 15, max = 19}
+    j15_19t = {name = "J15-19T", min = 15, max = 19, tested = "Yes"}
+    m85pt = {name="M85+T", min=85, max=999, tested="Yes"}
 
     # Special weightclass based divisions
     LW = {name = "LW", min = 0, max = 999}

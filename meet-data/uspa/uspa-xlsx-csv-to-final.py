@@ -137,7 +137,9 @@ DIVISION_MAP = {
     "Master 65-69": "M65-69",
     "Master 70-74": "M70-74",
     "Master 75-79": "M75-79",
-    "Master 80+": "M80+"
+    "Master 80-84": "M80-84",
+    "Master 80+": "M80+",
+    "Master 85+": "M85+",
 }
 
 
