@@ -1,3 +1,6 @@
+[options]
+    valid_federations = ["WPA-Poland"]
+
 [divisions]
     open = {name = "Open", min = 0, max = 999}
     youth_8 = {name = "Youth 8", min = 8, max = 8}
