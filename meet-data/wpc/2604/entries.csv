@@ -20,7 +20,6 @@ Place,Name,Sex,Country,State,BirthDate,BirthYear,Age,Equipment,Division,Bodyweig
 1,KC Clark,F,USA,NV,1976-05-19,,50,Wraps,F_MCR_3_WPC,101.9,110,115,125,130,137.5,130,75,80,-82.5,,80,140,155,-157.5,,155,365,SBD,USA
 1,Bridget McHugh,F,USA,IL,1968-11-21,,57,Wraps,F_MCR_4_WPC,70,75,100,112.5,-120,,112.5,57.5,65,-70,,65,102.5,117.5,125,,125,302.5,SBD,USA
 1,Mo Proctor,F,UK,,,,60,Wraps,F_MCR_5_WPC,101.8,110,125,140,-152.5,,140,75,80,82.5,,82.5,130,140,-150,,140,362.5,SBD,GBR
-NS,Olivia Hudson,F,Canada,,2009-11-04,,17,Wraps,F_OCR_WPC,,,,,,,,,,,,,,,,,,,SBD,CAN
 1,Joanne Allan,F,Australia,,1979-04-18,,47,Wraps,F_OCR_WPC,55.4,56,110,115,120,,120,60,67.5,-70,,67.5,145,-155,-155,,145,332.5,SBD,AUS
 1,Alexia Teyssier,F,Australia,,1996-08-22,,30,Wraps,F_OCR_WPC,66.2,67.5,135,142.5,147.5,,147.5,67.5,-72.5,-77.5,,67.5,140,150,160,,160,375,SBD,AUS
 2,Jessica Frew,F,Australia,,1995-04-06,,31,Wraps,F_OCR_WPC,65,67.5,110,127.5,-140,,127.5,60,65,-70,,65,125,140,-150,,140,332.5,SBD,AUS
@@ -28,7 +27,6 @@ NS,Olivia Hudson,F,Canada,,2009-11-04,,17,Wraps,F_OCR_WPC,,,,,,,,,,,,,,,,,,,SBD,
 1,Rosha Whitaker,F,USA,AZ,1977-07-21,,49,Wraps,F_OCR_WPC,81.6,82.5,230,-242.5,-242.5,,230,105,-125,125,,125,220,235,242.5,-243,242.5,597.5,SBD,USA
 2,Sarah Butler #1,F,Australia,,1981-11-24,,44,Wraps,F_OCR_WPC,79,82.5,117.5,127.5,-132.5,,127.5,70,75,-77.5,,75,157.5,172.5,180,,180,382.5,SBD,AUS
 1,Skylar Ison,F,South Africa,,2012-02-11,,14,Wraps,F_TCR_1_WPC,73.4,75,-80,80,-102.5,,80,25,30,-35,,30,80,90,100,,100,210,SBD,ZAF
-NS,Olivia Hudson,F,Canada,,2009-11-04,,17,Wraps,F_TCR_2_WPC,,,,,,,,,,,,,,,,,,,SBD,CAN
 1,Kalia Ashworth,F,USA,TX,,,20,Single-ply,F_JES_WPC,69.4,75,185,207.5,-222.5,,207.5,87.5,97.5,102.5,,102.5,182.5,200,210,,210,520,SBD,USA
 1,Elizabeth Lewis #1,F,USA,NV,1963-01-22,,63,Single-ply,F_MES_5_WPC,57.4,60,77.5,82.5,87.5,,87.5,42.5,47.5,-50,,47.5,85,92.5,-97.5,,92.5,227.5,SBD,USA
 1,Andrea Sterns,F,Australia,,1962-07-02,,64,Single-ply,F_OES_WPC,79,82.5,85,95,100,,100,52.5,60,65,,65,100,110,120,,120,285,SBD,AUS
@@ -76,7 +74,6 @@ NS,Olivia Hudson,F,Canada,,2009-11-04,,17,Wraps,F_TCR_2_WPC,,,,,,,,,,,,,,,,,,,SB
 1,Larry Hoover,M,USA,IN,1970-04-30,,56,Bare,M_MR_4_WPC,102.8,110,205,227.5,232.5,,232.5,115,130,-137.5,,130,205,-227.5,-227.5,,205,567.5,SBD,USA
 1,Gary Jones #1,M,Australia,,1964-08-25,,62,Bare,M_MR_5_WPC,104.2,110,150,175,,,175,140,150,155,,155,210,235,-250,,235,565,SBD,AUS
 1,Richard Hardesty,M,USA,NV,1963-10-26,,63,Bare,M_MR_5_WPC,135.4,140,170,185,-195,,185,122.5,-137.5,-137.5,,122.5,215,235,240,,240,547.5,SBD,USA
-NS,Lee Lichtle,M,USA,FL,1944-09-20,,82,Bare,M_MR_9_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
 1,Thomas Beynon,M,Australia,,1939-09-25,,87,Bare,M_MR_9_WPC,73.4,75,52.5,55,60,62.5,60,47.5,-50,-50,,47.5,50,,,,50,157.5,SBD,AUS
 1,Jason Reilly,M,UK,,,,54,Bare,M_OR_WPC,82.4,82.5,150,170,180,,180,90,105,110,,110,180,200,210,,210,500,SBD,GBR
 2,Cooper Gold,M,Australia,,1999-07-29,,27,Bare,M_OR_WPC,80.6,82.5,145,155,160,,160,-125,125,130,,130,180,190,205,,205,495,SBD,AUS
@@ -88,10 +85,6 @@ NS,Lee Lichtle,M,USA,FL,1944-09-20,,82,Bare,M_MR_9_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
 1,Theo Boizou,M,France,,2009-03-15,,17,Bare,M_TR_2_WPC,55.6,56,-150,150,,,150,115,117.5,,,117.5,247.5,-272.5,-272.5,,247.5,515,SBD,FRA
 1,Brigham Richardson,M,USA,ID,1997-04-21,,29,Sleeves,M_OR_WPC,64.6,67.5,125,140,142.5,,142.5,90,-100,-100,,90,175,-190,-190,,175,407.5,SBD,USA
 1,Nicolae Colta,M,Moldova,,1995-11-27,,30,Sleeves,M_OR_WPC,113.8,125,265,272.5,280,,280,170,180,190,,190,275,282.5,-287.5,,282.5,752.5,SBD,Moldova
-NS,Clement Korto,M,Ghana,,2003-07-21,,23,Wraps,M_JCR_WPC,,,,,,,,,,,,,,,,,,,SBD,GHA
-NS,Jean Baptiste Koedemoese,M,France,,2003-04-07,,23,Wraps,M_JCR_WPC,,,,,,,,,,,,,,,,,,,SBD,FRA
-NS,Lane Vayda,M,USA,MS,2004-03-12,,22,Wraps,M_JCR_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
-NS,Paul Agrama,M,Ghana,,2005-01-29,,,Wraps,M_JCR_WPC,,,,,,,,,,,,,,,,,,,SBD,GHA
 1,Rick Boze,M,USA,GA,2005-09-16,,21,Wraps,M_JCR_WPC,89,90,192.5,220,-235,,220,142.5,152.5,-155,,152.5,242.5,265,-295,,265,637.5,SBD,USA
 1,Ryan Boren,M,USA,AZ,2006-02-15,,20,Wraps,M_JCR_WPC,118.4,125,220,242.5,-250,,242.5,102.5,125,-142.5,,125,227.5,250,-272.5,,250,617.5,SBD,USA
 1,Cole Lavergne,M,USA,LA,1983-03-15,,43,Wraps,M_MCR_1_WPC,74,75,212.5,230,242.5,,242.5,132.5,137.5,145,,145,227.5,245,-250,,245,632.5,SBD,USA
@@ -107,19 +100,10 @@ NS,Paul Agrama,M,Ghana,,2005-01-29,,,Wraps,M_JCR_WPC,,,,,,,,,,,,,,,,,,,SBD,GHA
 1,Michael Poort,M,USA,CO,1974-08-17,,52,Wraps,M_MCR_3_WPC,97.8,100,257.5,275,-285,,275,-185,185,192.5,,192.5,245,-260,,,245,712.5,SBD,USA
 1,Patrick O'Grady,M,USA,FL,1970-02-06,,56,Wraps,M_MCR_4_WPC,74,75,122.5,137.5,147.5,,147.5,82.5,97.5,,,97.5,197.5,212.5,227.5,-232.5,227.5,472.5,SBD,USA
 1,Joe Vayda,M,USA,MS,1970-10-03,,56,Wraps,M_MCR_4_WPC,107.4,110,137.5,165,182.5,,182.5,87.5,105,117.5,,117.5,137.5,150,165,,165,465,SBD,USA
-NS,Prince Kennedy China Nwamkpa,M,Nigeria,,1964-08-09,,62,Wraps,M_MCR_5_WPC,,,,,,,,,,,,,,,,,,,SBD,NGA
 1,David Burshtan,M,USA,IL,1961-10-24,,65,Wraps,M_MCR_6_WPC,99.2,100,135,150,162.5,,162.5,102.5,110,117.5,,117.5,147.5,165,175,,175,455,SBD,USA
-NS,Theodore Czmiel,M,USA,IN,1952-10-06,,,Wraps,M_MCR_7_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
 1,Steve Kylis,M,USA,NC,1952-09-30,,74,Wraps,M_MCR_7_WPC,83.6,90,115,125,132.5,,132.5,-102.5,102.5,,,102.5,160,170.5,182.5,-187.5,182.5,417.5,SBD,USA
 1,Gil Villanueva,M,USA,TX,1954-06-02,,72,Wraps,M_MCR_7_WPC,90.6,100,105,-122.5,,,105,62.5,70,-75,,70,150,155,160,,160,335,SBD,USA
-NS,Steve Kylis,M,USA,NC,1952-09-30,,74,Wraps,M_PFCR_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
 1,Arthur Jay Goebel,M,USA,FL,1951-01-12,,75,Wraps,M_MCR_8_WPC,88.4,90,75,82.5,97.5,,97.5,70,80,85,,85,142.5,152.5,-160,,152.5,335,SBD,USA
-NS,Thomas Beynon,M,Australia,,1939-09-25,,87,Wraps,M_MCR_9_WPC,74.2,75,,,,,,,,,,,,,,,,,SBD,AUS
-NS,Abdulla Mohamed Agmeed,M,Libya,,1988-06-06,,38,Wraps,M_OCR_WPC,,,,,,,,,,,,,,,,,,,SBD,LBY
-NS,Gabriel Owusu,M,Ghana,,2001-06-23,,25,Wraps,M_OCR_WPC,,,,,,,,,,,,,,,,,,,SBD,GHA
-NS,Iddrisu Ajara,M,Ghana,,1990-04-24,,36,Wraps,M_OCR_WPC,,,,,,,,,,,,,,,,,,,SBD,GHA
-NS,Prince Kennedy China Nwamkpa,M,Nigeria,,1964-08-09,,62,Wraps,M_OCR_WPC,,,,,,,,,,,,,,,,,,,SBD,NGA
-NS,Salifu Abdul Samad,M,Ghana,,1992-08-06,,34,Wraps,M_OCR_WPC,,,,,,,,,,,,,,,,,,,SBD,GHA
 1,Harrison Knowles,M,Australia,,2002-03-04,,24,Wraps,M_OCR_WPC,74,75,162.5,175,180,,180,112.5,120,130,,130,190,205,210,,210,520,SBD,AUS
 1,Ryan Woollett,M,Australia,,1998-02-27,,28,Wraps,M_OCR_WPC,81.6,82.5,230,255,270,,270,125,140,147.5,,147.5,260,282.5,290,,290,707.5,SBD,AUS
 2,Jesse Marion,M,USA,IN,2001-12-05,,24,Wraps,M_OCR_WPC,77.6,82.5,-152.5,152.5,-160,,152.5,-92.5,92.5,-102.5,,92.5,220,-235,235,,235,480,SBD,USA
@@ -128,24 +112,18 @@ NS,Salifu Abdul Samad,M,Ghana,,1992-08-06,,34,Wraps,M_OCR_WPC,,,,,,,,,,,,,,,,,,,
 1,Cesar Aragon Perez,M,Mexico,,1999-01-01,,27,Wraps,M_OCR_WPC,109.8,110,225,240,-260,,240,145,155,157.5,,157.5,225,240,250,,250,647.5,SBD,MEX
 1,Nikita Galenko,M,Germany,,1999-06-11,,,Wraps,M_OCR_WPC,125,125,-330,330,-340,,330,200,-205,,,200,320,,,,320,850,SBD,GER
 1,Carter Samuel Hoke,M,USA,IN,2009-08-13,,17,Wraps,M_TCR_2_WPC,123,125,182.5,205,-227.5,,205,122.5,-137.5,-137.5,,122.5,242.5,260,-272.5,,260,587.5,SBD,USA
-NS,Emmanuel Allotey,M,Ghana,,2007-10-02,,19,Wraps,M_TCR_3_WPC,,,,,,,,,,,,,,,,,,,SBD,GHA
 1,Zachary Klann,M,USA,IA,1984-05-13,,42,Single-ply,M_MES_1_WPC,87.2,90,-305,305,-317.5,,305,155,162.5,167.5,,167.5,282.5,295,302.5,307.5,302.5,775,SBD,USA
 1,Daniel Shearly,M,UK,,1982-07-17,,44,Single-ply,M_MES_1_WPC,92.8,100,245,265,-275,,265,207.5,215,222.5,,222.5,245,260,-270,,260,747.5,SBD,GBR
 1,Tony Chilcott,M,UK,,1966-11-08,,,Single-ply,M_MES_5_WPC,80.2,82.5,255,-275,,,255,145,155,-165.5,,155,205,225,-240.5,,225,635,SBD,GBR
 1,Marlan Ingram,M,USA,KY,1965-08-01,,,Single-ply,M_MES_5_WPC,87.6,90,137.5,-155,155,,155,95,105,110,,110,165,182.5,192.5,,192.5,457.5,SBD,USA
 1,Tom Lewis,M,USA,NV,1957-09-08,,69,Single-ply,M_MES_6_WPC,78,82.5,157.5,172.5,182.5,,182.5,97.5,105,110,,110,167.5,187.5,-197.5,,187.5,480,SBD,USA
 1,Tom Lewis,M,USA,NV,1957-09-08,,69,Single-ply,M_PFES_WPC,78,82.5,157.5,172.5,182.5,,182.5,97.5,105,110,,110,167.5,187.5,-197.5,,187.5,480,SBD,USA
-NS,Kyle Reader,M,USA,TX,1990-11-27,,35,Single-ply,M_OES_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
-NS,Teddy Lalonde,M,USA,LA,,,,Single-ply,M_OES_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
 1,Tony Chilcott,M,UK,,1966-11-08,,60,Single-ply,M_OES_WPC,80.2,82.5,255,-275,,,255,145,155,-165.5,,155,205,225,-240.5,,225,635,SBD,GBR
 1,Zachary Klann,M,USA,IA,1984-05-13,,42,Single-ply,M_OES_WPC,87.2,90,-305,305,-317.5,,305,155,162.5,167.5,,167.5,282.5,295,302.5,307.5,302.5,775,SBD,USA
 1,Daniel Shearly,M,UK,,1982-07-17,,44,Single-ply,M_OES_WPC,92.8,100,245,265,-275,,265,207.5,215,222.5,,222.5,245,260,-270,,260,747.5,SBD,GBR
 1,Gary Jones #1,M,Australia,,1964-08-25,,62,Single-ply,M_OES_WPC,101.4,110,160,200,-222.5,,200,160,170,180,,180,205,230,240.5,,240.5,620.5,SBD,AUS
-NS,Cooper Smith,M,USA,TX,2009-08-27,,17,Single-ply,M_TES_2_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
-NS,David Austin II,M,USA,TX,2010-02-22,,16,Single-ply,M_TES_2_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
 1,Jude Gibson,M,USA,LA,,,16,Single-ply,M_TES_2_WPC,66.2,67.5,155,177.5,-192.5,,177.5,102.5,-117.5,-117.5,,102.5,167.5,182.5,-190,,182.5,462.5,SBD,USA
 1,James Austin Moody,M,USA,TX,2008-02-06,,18,Single-ply,M_TES_3_WPC,81.6,82.5,250,260,272.5,,272.5,142.5,157.5,170,,170,227.5,255,-260,,255,697.5,SBD,USA
-NS,Kaiden Lang,M,USA,LA,,,,Multi-ply,M_JEM_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
 DQ,Aaron Hosking,M,UK,,1983-09-22,,43,Multi-ply,M_MEM_1_WPC,130.8,140,-390,-390,-390,,,,,,,,,,,,,,SBD,GBR
 1,Devin Cagnolatti,M,USA,LA,1973-05-04,,53,Multi-ply,M_MEM_3_WPC,81.4,82.5,280,-300,300,,300,227.5,-237.5,-237.5,,227.5,227.5,240,-255,,240,767.5,SBD,USA
 1,John Clay #1,M,USA,LA,1980-09-18,,46,Multi-ply,M_MEM_2_WPC,115.8,125,295,307.5,-317.5,,307.5,220,227.5,-230,,227.5,255,272.5,282.5,,282.5,817.5,SBD,USA
@@ -154,34 +132,24 @@ DQ,Aaron Hosking,M,UK,,1983-09-22,,43,Multi-ply,M_MEM_1_WPC,130.8,140,-390,-390,
 DQ,Trey Love,M,USA,LA,,,58,Multi-ply,M_MEM_4_WPC,126,140,62.5,,,,62.5,62.5,,,,62.5,,,,,,,SBD,USA
 1,Zane Ison,M,South Africa,,1968-08-16,,58,Multi-ply,M_PFEM_WPC,132,140,305,-325,325,,325,110,155,160.5,,160.5,255,270,-300.5,,270,755.5,SBD,ZAF
 1,Dan Zager,M,USA,WI,1951-12-28,,74,Multi-ply,M_MEM_7_WPC,61,67.5,-125,127.5,-142.5,,127.5,57.5,62.5,65,,65,137.5,147.5,-157.5,,147.5,340,SBD,USA
-NS,Luke Miller #1,M,USA,LA,,,,Multi-ply,M_OEM_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
-NS,Will Browning,M,USA,LA,,,,Multi-ply,M_OEM_WPC,,,,,,,,,,,,,,,,,,,SBD,USA
 1,Sébastien Boizou,M,France,,1974-05-06,,52,Multi-ply,M_OEM_WPC,87.2,90,260,-280,-300,,260,210,-230.5,-230.5,,210,225,245,262.5,,262.5,732.5,SBD,FRA
 DQ,Scott Kuderick,M,USA,MI,1974-02-28,,52,Multi-ply,M_OEM_WPC,89.6,90,-297.5,-297.5,,,,,,,,,,,,,,,SBD,USA
 1,John Clay #1,M,USA,LA,1980-09-18,,46,Multi-ply,M_OEM_WPC,115.8,125,295,307.5,-317.5,,307.5,220,227.5,-230,,227.5,255,272.5,282.5,,282.5,817.5,SBD,USA
 DQ,Aaron Hosking,M,UK,,1983-09-22,,43,Multi-ply,M_OEM_WPC,130.8,140,-390,-390,-390,,,,,,,,,,,,,,SBD,GBR
 1,Dakota Buhler,M,USA,LA,,,19,Multi-ply,M_TEM_3_WPC,90,90,317.5,345,365.5,,365.5,-230,240,250,,250,230,240,-250,,240,855.5,SBD,USA
-NS,Louis Parry,M,UK,,2004-10-14,,22,Bare,M_JR_WPC,,,,,,,,,,,,,,,,,,,B,GBR
-NS,Ferdinand Boiron,M,France,,1984-01-04,,42,Bare,M_MR_1_WPC,,,,,,,,,,,,,,,,,,,B,FRA
 1,Bastien Riou,M,France,,1981-12-31,,44,Bare,M_MR_1_WPC,87.6,90,,,,,,165,-175,-175,,165,,,,,,165,B,FRA
 1,Roland Akoese,M,France,,1984-12-07,,41,Bare,M_MR_1_WPC,95.4,100,,,,,,180,-190,-190,,180,,,,,,180,B,FRA
 1,François Abelafoe,M,France,,1983-09-25,,43,Bare,M_MR_1_WPC,128,140,,,,,,210,225,-235,,225,,,,,,225,B,FRA
 1,Sigfús Þorgeir Fossdal,M,Iceland,,1983-01-01,,43,Bare,M_MR_1_WPC,181.6,140+,,,,,,320,335.5,,,335.5,,,,,,335.5,B,ISL
 1,Cédric Hupin,M,France,,1972-03-01,,54,Bare,M_MR_3_WPC,87.6,90,,,,,,105,120,135,,135,,,,,,135,B,FRA
-NS,Dan Schwab,M,USA,MI,1968-08-18,,58,Bare,M_MR_4_WPC,,,,,,,,,,,,,,,,,,,B,USA
 1,Chris Knauer,M,USA,WA,1969-09-29,,57,Bare,M_MR_4_WPC,108.6,110,,,,,,-185,185,195,,195,,,,,,195,B,USA
 1,Wally Stamper,M,USA,MI,1962-03-07,,64,Bare,M_MR_5_WPC,105.4,110,,,,,,107.5,132.5,147.5,,147.5,,,,,,147.5,B,USA
 1,David Gibson #2,M,UK,,1966-11-02,,60,Bare,M_SOR_WPC,64.4,67.5,,,,,,85,95,100,105,100,,,,,,100,B,GBR
 1,Thomas Proya,M,USA,PA,1955-05-28,,71,Bare,M_MR_7_WPC,84.6,90,,,,,,137.5,150,155,,155,,,,,,155,B,USA
 1,Sam Carson,M,USA,IL,1955-12-31,,70,Bare,M_MR_7_WPC,131.4,140,,,,,,155,-165,-165,,155,,,,,,155,B,USA
-NS,Richard Bretz,M,USA,FL,1948-09-30,,,Bare,M_MR_8_WPC,,,,,,,,,,,,,,,,,,,B,USA
 1,Joannis Sulime,M,France,,1951-08-09,,75,Bare,M_MR_8_WPC,79.4,82.5,,,,,,90,95,100,,100,,,,,,100,B,FRA
-NS,Richard Bretz,M,USA,FL,1948-09-30,,,Bare,M_PFR_WPC,,,,,,,,,,,,,,,,,,,B,USA
-NS,William Roberts,M,USA,FL,1942-10-16,,84,Bare,M_MR_9_WPC,,,,,,,,,,,,,,,,,,,B,USA
 1,Lee Lichtle,M,USA,FL,1944-09-20,,82,Bare,M_MR_9_WPC,88,90,,,,,,120,-125,-127.5,,120,,,,,,120,B,USA
-NS,William Roberts,M,USA,FL,1942-10-16,,84,Bare,M_PFR_WPC,,,,,,,,,,,,,,,,,,,B,USA
 1,Iosif Plagov,M,USA,IL,1935-03-04,,91,Bare,M_MR_9_WPC,65.6,67.5,,,,,,-65,65,70,-83,70,,,,,,70,B,USA
-NS,Dan Schwab,M,USA,MI,1968-08-18,,58,Bare,M_OR_WPC,,,,,,,,,,,,,,,,,,,B,USA
 1,Axel De Pasquale,M,France,,1995-01-10,,31,Bare,M_OR_WPC,66.8,67.5,,,,,,132.5,137.5,-142.5,,137.5,,,,,,137.5,B,FRA
 1,Michael Evans,M,UK,,1987-04-03,,39,Bare,M_OR_WPC,84,90,,,,,,112.5,117.5,-122.5,,117.5,,,,,,117.5,B,GBR
 1,Fred Apensa,M,France,,1993-04-06,,33,Bare,M_OR_WPC,97.4,100,,,,,,180,-190,-190,,180,,,,,,180,B,FRA
@@ -189,24 +157,15 @@ NS,Dan Schwab,M,USA,MI,1968-08-18,,58,Bare,M_OR_WPC,,,,,,,,,,,,,,,,,,,B,USA
 2,Chris Knauer,M,USA,WA,1969-09-29,,57,Bare,M_OR_WPC,108.6,110,,,,,,-185,185,195,,195,,,,,,195,B,USA
 1,Cesar Aragon Perez,M,Mexico,,,,27,Bare,M_OR_WPC,110.6,125,,,,,,142.5,152.5,-160,,152.5,,,,,,152.5,B,MEX
 1,Sigfús Þorgeir Fossdal,M,Iceland,,1983-01-01,,43,Bare,M_OR_WPC,181.6,140+,,,,,,210,-227.5,,,210,,,,,,210,B,ISL
-NS,Colter Rammell,M,USA,ID,2010-03-23,,16,Bare,M_TR_2_WPC,,,,,,,,,,,,,,,,,,,B,USA
-NS,Devann Boiron,M,France,,2009-01-23,,17,Bare,M_TR_2_WPC,,,,,,,,,,,,,,,,,,,B,FRA
 1,Nolhan Forciniti,M,France,,2009-01-15,,17,Bare,M_TR_2_WPC,56.4,60,,,,,,-85,85,-100,,85,,,,,,85,B,FRA
-NS,Mark Nugent,M,UK,,1984-05-26,,42,Single-ply,M_MES_1_WPC,,,,,,,,,,,,,,,,,,,B,GBR
 1,Sigfús Þorgeir Fossdal,M,Iceland,,1983-01-01,,43,Single-ply,M_MES_1_WPC,181.6,140+,,,,,,210,-227.5,,,210,,,,,,210,B,ISL
 1,JC Roy,M,USA,TX,1965-11-01,,61,Single-ply,M_PFES_WPC,131.8,140,,,,,,127.5,137.5,-142.5,,137.5,,,,,,137.5,B,USA
-NS,Richard Bretz,M,USA,FL,1948-09-30,,,Single-ply,M_MES_8_WPC,,,,,,,,,,,,,,,,,,,B,USA
 1,Joannis Sulime,M,France,,1951-08-09,,75,Single-ply,M_MES_8_WPC,79.4,82.5,,,,,,110,115,-120,,115,,,,,,115,B,FRA
-NS,Richard Bretz,M,USA,FL,1948-09-30,,,Single-ply,M_PFES_WPC,,,,,,,,,,,,,,,,,,,B,USA
-NS,William Roberts,M,USA,FL,1942-10-16,,84,Single-ply,M_MES_9_WPC,,,,,,,,,,,,,,,,,,,B,USA
-NS,William Roberts,M,USA,FL,1942-10-16,,84,Single-ply,M_PFES_WPC,,,,,,,,,,,,,,,,,,,B,USA
 1,Agostino Vaccaro,M,Italy,,1991-02-13,,35,Single-ply,M_OES_WPC,77.8,82.5,,,,,,90,100,110,,110,,,,,,110,B,ITA
 1,Sigfús Þorgeir Fossdal,M,Iceland,,1983-01-01,,43,Single-ply,M_OES_WPC,181.6,140+,,,,,,320,335.5,,,335.5,,,,,,335.5,B,ISL
 1,Rhys Gremillion,M,USA,LA,2009-08-19,,17,Single-ply,M_TES_2_WPC,113,125,,,,,,167.5,-182.5,-182.5,,167.5,,,,,,167.5,B,USA
 1,Lane Gremillion,M,USA,LA,2005-07-18,,21,Multi-ply,M_JEM_WPC,119.2,125,,,,,,285,305,-320,,305,,,,,,305,B,USA
 1,Richard Riso,M,France,,1970-07-18,,56,Multi-ply,M_MEM_4_WPC,108.4,110,,,,,,205,210,215,,215,,,,,,215,B,FRA
-NS,William Roberts,M,USA,FL,1942-10-16,,84,Multi-ply,M_MEM_9_WPC,,,,,,,,,,,,,,,,,,,B,USA
-NS,William Roberts,M,USA,FL,1942-10-16,,84,Multi-ply,M_PFEM_WPC,,,,,,,,,,,,,,,,,,,B,USA
 1,Luke Miller #1,M,USA,LA,2005-08-18,,21,Multi-ply,M_OEM_WPC,121.2,125,,,,,,285,305,-320,,305,,,,,,305,B,USA
 DQ,Blasé Courville,M,USA,LA,1997-01-16,,29,Multi-ply,M_OEM_WPC,159.2,140+,,,,,,-355,-372.5,-380,,,,,,,,,B,USA
 1,Daniel Hawkins #1,M,USA,LA,1983-11-07,,43,Unlimited,M_MEM_1_WPC,153.6,140+,,,,,,275,-300,-305,,275,,,,,,275,B,USA
@@ -217,23 +176,17 @@ DQ,Blasé Courville,M,USA,LA,1997-01-16,,29,Multi-ply,M_OEM_WPC,159.2,140+,,,,,,
 DQ,Robert Dye,M,USA,OH,1953-07-12,,73,Unlimited,M_MEM_7_WPC,73,75,,,,,,-152.5,-152.5,-152.5,,,,,,,,,B,USA
 1,Didier Theux,M,France,,1958-05-01,,68,Unlimited,M_OEM_WPC,89.4,90,,,,,,240,-250,250,-267.5,250,,,,,,250,B,FRA
 1,Gary Jones #1,M,Australia,,1964-08-25,,62,Unlimited,M_OEM_WPC,103.8,110,,,,,,180,220,255.5,,255.5,,,,,,255.5,B,AUS
-NS,James Austin Moody,M,USA,TX,2008-02-06,,18,Unlimited,M_TEM_3_WPC,,,,,,,,,,,,,,,,,,,B,USA
-NS,Louis Parry,M,UK,,2004-10-14,,22,Bare,M_JR_WPC,,,,,,,,,,,,,,,,,,,D,GBR
 1,Florent Koedemoese,M,France,,2005-07-21,,21,Bare,M_JR_WPC,80.2,82.5,,,,,,,,,,,-230,255,270,,270,270,D,FRA
 1,Michael Brown #10,M,USA,OH,1985-01-28,,41,Bare,M_MR_1_WPC,124.8,125,,,,,,,,,,,297.5,-320,-320,,297.5,297.5,D,USA
 1,Tanor Faye,M,France,,1978-12-14,,47,Bare,M_MR_2_WPC,73.4,75,,,,,,,,,,,215,225,-240.5,,225,225,D,FRA
 1,Paul Bitton,M,USA,ID,1979-10-24,,47,Bare,M_MR_2_WPC,124,125,,,,,,,,,,,265,-280,-280,,265,265,D,USA
 1,Zane Ison,M,South Africa,,1968-08-16,,58,Bare,M_MR_4_WPC,132.6,140,,,,,,,,,,,250,265,,,265,265,D,ZAF
-NS,Prince Kennedy China Nwamkpa,M,Nigeria,,1964-08-09,,62,Bare,M_MR_5_WPC,,,,,,,,,,,,,,,,,,,D,NGA
 1,Fred Toins,M,USA,AL,1964-03-08,,62,Bare,M_MR_5_WPC,73,75,,,,,,,,,,,287.5,305,-315,,305,305,D,USA
 1,Jonathan Drummond,M,USA,KY,1966-01-30,,60,Bare,M_MR_5_WPC,113,125,,,,,,,,,,,-250,250,-280,,250,250,D,USA
-NS,Lawrence Desantis,M,USA,IL,1959-09-19,,67,Bare,M_MR_6_WPC,,,,,,,,,,,,,,,,,,,D,USA
-NS,Prince Kennedy China Nwamkpa,M,Nigeria,,1964-08-09,,62,Bare,M_OR_WPC,,,,,,,,,,,,,,,,,,,D,NGA
 1,Fred Toins,M,USA,AL,1964-03-08,,62,Bare,M_OR_WPC,73,75,,,,,,,,,,,287.5,305,-315,,305,305,D,USA
 1,Charlie Wilson #2,M,UK,,1994-02-25,,32,Bare,M_OR_WPC,98.4,100,,,,,,,,,,,280,300,-312.5,,300,300,D,GBR
 1,Zilvinas Peldzius,M,UK,,1988-10-12,,38,Bare,M_OR_WPC,108.4,110,,,,,,,,,,,280,300,-305,,300,300,D,GBR
 1,Cesar Aragon Perez,M,Mexico,,,,27,Bare,M_OR_WPC,110.2,125,,,,,,,,,,,242.5,252.5,262.5,,262.5,262.5,D,MEX
-NS,Colter Rammell,M,USA,ID,2010-03-23,,16,Bare,M_TR_2_WPC,,,,,,,,,,,,,,,,,,,D,USA
 1,Maël Le Paven,M,France,,1980-08-01,,46,Single-ply,M_MES_2_WPC,81.8,82.5,,,,,,,,,,,-237.5,237.5,261,-272.5,261,261,D,FRA
 1,Maël Le Paven,M,France,,1980-08-01,,46,Single-ply,M_OES_WPC,81.8,82.5,,,,,,,,,,,-237.5,237.5,261,-272.5,261,261,D,FRA
 1,Agostino Vaccaro,M,Italy,,1991-02-13,,35,Single-ply,M_OES_WPC,82.6,90,,,,,,,,,,,140,,,,140,140,D,ITA
