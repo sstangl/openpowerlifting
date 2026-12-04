@@ -1,30 +1,30 @@
-{% include "build/static-asset-map" %}
+{%- include "build/static-asset-map" -%}
 
 <!DOCTYPE html>
 <html lang="{{language}}">
 <head>
-  {# Static header parts. #}
+  {#- Static header parts. #}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
   <meta name="application-name" content="OpenIPF">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  {# suggest a color that browsers should use to customize the display of the page or of the surrounding user interface. #}
+  {#- suggest a color that browsers should use to customize the display of the page or of the surrounding user interface. #}
   <meta name="theme-color" content="#272727">
 
-  {# Dynamic header parts. #}
+  {#- Dynamic header parts. #}
   <title>{{page_title}}</title>
   <meta name="description" content="{{page_description}}">
 
-  {# Internal sources. #}
+  {#- Internal sources. #}
   <link rel="stylesheet" type="text/css" href="/static/css/{{<openipf_css />}}"/>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  {# Preload close icon to prevent blinking on mobile #}
+  {#- Preload close icon to prevent blinking on mobile #}
   <link rel="preload" as="image" href="/static/images/close_icon_white.png">
   <link rel="preload" as="image" href="/static/images/close_icon.png">
   <meta name="apple-mobile-web-app-title" content="OpenIPF">
 
-  {# Used by scripts to distinguish between OpenPowerlifting, OpenIPF, etc. #}
+  {#- Used by scripts to distinguish between OpenPowerlifting, OpenIPF, etc. #}
   <script type="text/javascript">
     const DISTRIBUTION="OPENIPF";
     const IS_MOBILE=true;
@@ -33,9 +33,9 @@
   {% block includes %}
   {% endblock includes %}
 
-  {# Main script, capable of initializing every kind of page. #}
-  {# The kind of page is passed by templates in JS, by setting the global PAGE_KIND. #}
-  {# If the page kind is unspecified, it just loads locale scripts. #}
+  {#- Main script, capable of initializing every kind of page. -#}
+  {#- The kind of page is passed by templates in JS, by setting the global PAGE_KIND. -#}
+  {#- If the page kind is unspecified, it just loads locale scripts. #}
   <script defer src="/static/scripts/{{<main_js />}}"></script>
 </head>
 <body>
@@ -67,34 +67,34 @@
       </div>
     </div>
 
-    {# The Rankings page inserts a <div> here. #}
+    {#- The Rankings page inserts a <div> here. #}
     {% block flexbox_hack %}{% endblock flexbox_hack %}
 
-    {# This is defined as a block so that the Rankings page can hide it. #}
+    {#- This is defined as a block so that the Rankings page can hide it. #}
     {% block mobilecontent %}
     <div id="mobile-content">
       {% block body %}{% endblock body %}
     </div>
-    {% endblock mobilecontent %}
+    {% endblock mobilecontent -%}
 
     <footer id="mobile-footer">
       <a href="javascript:void(0)" class="footer-hamburger" id="mobileMenuToggler"></a>
 
-      {% block footer_middle_content %}
+      {%- block footer_middle_content %}
         <a class="mobile-header-logo-link" href="https://www.openipf.org">
           <img class="header-logo" src="/static/images/{{<logo_gold_on_black_svg />}}" alt="OpenPowerlifting"/>
         </a>
         <a id="ipfMobileLogo" class="mobile-header-logo-link-openipf" href="https://www.powerlifting.sport">
           <img class="header-logo" src="/static/images/{{<x_ipf_gold_svg />}}" alt="IPF"/>
         </a>
-      {% endblock footer_middle_content %}
+      {%- endblock footer_middle_content %}
 
       {% block controlsbutton %}
         <button id="controls-mobile-toggle-button"></button>
       {% endblock controlsbutton %}
     </footer>
 
-    {# The Rankings page inserts a </div> here. #}
+    {#- The Rankings page inserts a </div> here. -#}
     {% block flexbox_hack_end %}{% endblock flexbox_hack_end %}
   </div>
 </body>

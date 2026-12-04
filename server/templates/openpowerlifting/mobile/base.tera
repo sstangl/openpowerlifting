@@ -1,40 +1,40 @@
-{% include "build/static-asset-map" %}
+{%- include "build/static-asset-map" -%}
 
 <!DOCTYPE html>
 <html lang="{{language}}">
 <head>
-  {# Static header parts. #}
+  {#- Static header parts. #}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
   <meta name="application-name" content="OpenPowerlifting">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  {# suggest a color that browsers should use to customize the display of the page or of the surrounding user interface. #}
+  {#- suggest a color that browsers should use to customize the display of the page or of the surrounding user interface. #}
   <meta name="theme-color" content="#272727">
 
-  {# Dynamic header parts. #}
+  {#- Dynamic header parts. #}
   <title>{{page_title}}</title>
   <meta name="description" content="{{page_description}}">
 
-  {# Internal sources. #}
+  {#- Internal sources. #}
   <link rel="stylesheet" type="text/css" href="/static/css/{{<style_css />}}"/>
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  {# Preload close icon to prevent blinking on mobile #}
+  {#- Preload close icon to prevent blinking on mobile #}
   <link rel="preload" as="image" href="/static/images/close_icon.png">
   <meta name="apple-mobile-web-app-title" content="OpenPowerlifting">
 
-  {# Used by scripts to distinguish between OpenPowerlifting, OpenIPF, etc. #}
+  {#- Used by scripts to distinguish between OpenPowerlifting, OpenIPF, etc. #}
   <script type="text/javascript">
     const DISTRIBUTION="OPENPOWERLIFTING";
     const IS_MOBILE=true;
   </script>
 
-  {% block includes %}
-  {% endblock includes %}
+  {%- block includes -%}
+  {%- endblock includes -%}
 
-  {# Main script, capable of initializing every kind of page. #}
-  {# The kind of page is passed by templates in JS, by setting the global PAGE_KIND. #}
-  {# If the page kind is unspecified, it just loads locale scripts. #}
+  {#- Main script, capable of initializing every kind of page. -#}
+  {#- The kind of page is passed by templates in JS, by setting the global PAGE_KIND. -#}
+  {#- If the page kind is unspecified, it just loads locale scripts. #}
   <script defer src="/static/scripts/{{<main_js />}}"></script>
 </head>
 <body>
@@ -66,10 +66,10 @@
       </div>
     </div>
 
-    {# The Rankings page inserts a <div> here. #}
+    {#- The Rankings page inserts a <div> here. #}
     {% block flexbox_hack %}{% endblock flexbox_hack %}
 
-    {# This is defined as a block so that the Rankings page can hide it. #}
+    {#- This is defined as a block so that the Rankings page can hide it. #}
     {% block mobilecontent %}
     <div id="mobile-content">
       {% block body %}{% endblock body %}
@@ -90,7 +90,7 @@
       {% endblock controlsbutton %}
     </footer>
 
-    {# The Rankings page inserts a </div> here. #}
+    {#- The Rankings page inserts a </div> here. #}
     {% block flexbox_hack_end %}{% endblock flexbox_hack_end %}
   </div>
 </body>
