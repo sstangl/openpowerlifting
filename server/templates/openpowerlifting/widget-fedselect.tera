@@ -88,6 +88,7 @@
   <option value="ussports" {% if selection.federation == "USSports" %}selected{% endif %}>USSports - Unified Strength Sports Federation</option>
   <option value="wabdl" {% if selection.federation == "WABDL" %}selected{% endif %}>WABDL - World Association of Bench Pressers and Deadlifters</option>
   <option value="warriorplf" {% if selection.federation == "WarriorPLF" %}selected{% endif %}>WarriorPLF - Warriors Powerlifting Federation</option>
+  <option value="whspa" {% if selection.federation == "WHSPA" %}selected{% endif %}>WHSPA - Wisconsin High School Powerlifting Association</option>
   <option value="wnpf" {% if selection.federation == "WNPF" %}selected{% endif %}>WNPF - World Natural Powerlifting Federation</option>
   <option value="wp-usa" {% if selection.federation == "WP-USA" %}selected{% endif %}>WP-USA - World Powerlifting USA [WP]</option>
   <option value="wrpf-usa" {% if selection.federation == "WRPF-USA" %}selected{% endif %}>WRPF USA</option>

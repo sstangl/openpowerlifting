@@ -1671,6 +1671,10 @@ pub enum Federation {
     #[strum(to_string = "WelshPA", serialize = "welshpa")]
     WelshPA,
 
+    /// Wisconsin High School Powerlifting Association, affiliated with the USAPL.
+    #[strum(to_string = "WHSPA", serialize = "whspa")]
+    WHSPA,
+
     /// World Powerlifting, Robert Wilks' federation.
     #[strum(to_string = "WP", serialize = "wp")]
     WP,
@@ -2659,6 +2663,7 @@ impl Federation {
             Federation::WarriorPLF => false,
             Federation::WDFPF => FULLY_TESTED,
             Federation::WelshPA => FULLY_TESTED,
+            Federation::WHSPA => FULLY_TESTED,
             Federation::WNPF => FULLY_TESTED,
             Federation::WP => FULLY_TESTED,
             Federation::WPChina => FULLY_TESTED,
@@ -3166,6 +3171,7 @@ impl Federation {
             Federation::WBC => Some(Country::USA),
             Federation::WDFPF => None,
             Federation::WelshPA => Some(Country::Wales),
+            Federation::WHSPA => Some(Country::USA),
             Federation::WP => None,
             Federation::WPChina => Some(Country::China),
             Federation::WPIndia => Some(Country::India),
@@ -3796,6 +3802,7 @@ impl Federation {
             Federation::WBC => None,
             Federation::WDFPF => Some(Federation::WDFPF),
             Federation::WelshPA => Some(Federation::IPF),
+            Federation::WHSPA => None,
             Federation::WP => Some(Federation::WP),
             Federation::WPChina => Some(Federation::WP),
             Federation::WPIndia => Some(Federation::WP),
@@ -4423,6 +4430,7 @@ impl Federation {
             Federation::WBC => PointsSystem::Wilks,
             Federation::WDFPF => PointsSystem::Wilks,
             Federation::WelshPA => Federation::ipf_rules_on(date),
+            Federation::WHSPA => PointsSystem::Dots,
             Federation::WP => Federation::wp_rules_on(date),
             Federation::WPChina => Federation::wp_rules_on(date),
             Federation::WPIndia => Federation::wp_rules_on(date),
