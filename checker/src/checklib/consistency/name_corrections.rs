@@ -47,8 +47,7 @@ pub fn check_name_corrections(
 
         // Get the correct name, which is the first comma-separated value.
         let Some((correct_name, rest)) = line.split_once(',') else {
-            let msg = format!("no comma found, line looks malformed");
-            report.error_on(lineno, &msg);
+            report.error_on(lineno, "no comma found, line looks malformed");
             continue;
         };
         if has_whitespace_errors(correct_name) {
@@ -101,13 +100,13 @@ pub fn check_name_corrections(
             };
 
             // TODO: This is somewhat duplicated with the code above, except equal instead of unequal.
-            if let Some(entries) = entrymap.get(&typo_username) {
-                if let Some(ei) = entries.iter().next() {
-                    let meetdata_name = &meetdata.entry(*ei).name;
-                    if meetdata_name == typo_name {
-                        let msg = "run `scripts/standardize-names` to apply name corrections";
-                        report.warning_on(lineno, &msg);
-                    }
+            if let Some(entries) = entrymap.get(&typo_username)
+                && let Some(ei) = entries.iter().next()
+            {
+                let meetdata_name = &meetdata.entry(*ei).name;
+                if meetdata_name == typo_name {
+                    let msg = "run `scripts/standardize-names` to apply name corrections";
+                    report.warning_on(lineno, msg);
                 }
             }
 
