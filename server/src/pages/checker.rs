@@ -75,7 +75,7 @@ fn check_entries(
             for entry in entries.iter() {
                 if let Some(id) = opldb.lifter_id(entry.username.as_str()) {
                     let lifter = opldb.lifter(id);
-                    if lifter.name != entry.name {
+                    if *lifter.name != *entry.name {
                         report.error(format!(
                             "Conflict for '{}': '{}' vs '{}'",
                             entry.username, lifter.name, entry.name
