@@ -243,11 +243,21 @@ pub struct ResultsRow<'a> {
     pub lifter_country: Option<&'a str>,
     pub lifter_state: Option<State>,
 
+    // Bests, including 4th attempts.
+    pub squat: langpack::LocalizedWeightAny,
+    pub bench: langpack::LocalizedWeightAny,
+    pub deadlift: langpack::LocalizedWeightAny,
+
+    // Best of first 3 attempts.
+    //
+    // This is needed when the template wants to show attempts,
+    // but the row only includes, for example, Best3SquatKg and Squat4Kg.
     pub best3squat: langpack::LocalizedWeightAny,
     pub best3bench: langpack::LocalizedWeightAny,
     pub best3deadlift: langpack::LocalizedWeightAny,
+
+    // Total, excluding 4th attempts.
     pub total: langpack::LocalizedWeightAny,
-    pub points: langpack::LocalizedPoints,
 
     // Attempts, if present, otherwise zero.
     pub squat1: langpack::LocalizedWeightAny,
@@ -262,6 +272,9 @@ pub struct ResultsRow<'a> {
     pub deadlift2: langpack::LocalizedWeightAny,
     pub deadlift3: langpack::LocalizedWeightAny,
     pub deadlift4: langpack::LocalizedWeightAny,
+
+    // Points.
+    pub points: langpack::LocalizedPoints,
 }
 
 impl<'a> ResultsRow<'a> {
@@ -292,18 +305,26 @@ impl<'a> ResultsRow<'a> {
             lifter_country: entry.lifter_country.map(|c| strings.translate_country(c)),
             lifter_state: entry.lifter_state,
 
-            best3squat: entry
+            squat: entry
                 .highest_squatkg()
                 .as_type(units)
                 .in_format(number_format),
-            best3bench: entry
+            bench: entry
                 .highest_benchkg()
                 .as_type(units)
                 .in_format(number_format),
-            best3deadlift: entry
+            deadlift: entry
                 .highest_deadliftkg()
                 .as_type(units)
                 .in_format(number_format),
+
+            best3squat: entry.best3squatkg.as_type(units).in_format(number_format),
+            best3bench: entry.best3benchkg.as_type(units).in_format(number_format),
+            best3deadlift: entry
+                .best3deadliftkg
+                .as_type(units)
+                .in_format(number_format),
+
             total: entry.totalkg.as_type(units).in_format(number_format),
             points: entry.points(points_system, units).in_format(number_format),
 

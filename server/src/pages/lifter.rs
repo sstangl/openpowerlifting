@@ -79,7 +79,7 @@ pub struct MeetResultsRow<'a> {
     pub bodyweight: langpack::LocalizedWeightAny,
     pub sanctioned: bool,
 
-    // Bests, including 4th attempts
+    // Bests, including 4th attempts.
     pub squat: langpack::LocalizedWeightAny,
     pub bench: langpack::LocalizedWeightAny,
     pub deadlift: langpack::LocalizedWeightAny,

@@ -132,9 +132,9 @@
             <td class="deadlift">{{this.deadlift3}}</td>
             <td class="deadlift">{{this.deadlift4}}</td>
           {% else %}
-            <td class="squat">{{this.best3squat}}</td>
-            <td class="bench">{{this.best3bench}}</td>
-            <td class="deadlift">{{this.best3deadlift}}</td>
+            <td class="squat">{{this.squat}}</td>
+            <td class="bench">{{this.bench}}</td>
+            <td class="deadlift">{{this.deadlift}}</td>
           {% endif %}
           <td>{{this.total}}</td>
           <td>{{this.points}}</td>
