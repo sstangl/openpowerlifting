@@ -45,6 +45,9 @@ use server::pages;
 #[global_allocator]
 static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
+/// The name of the configuration file loaded by the server on startup.
+const SERVER_CONFIG_FILENAME: &str = "server.env";
+
 /// Kubernetes-style readiness check handler.
 ///
 /// A machine that returns `200 OK` signifies that it is ready to take on more traffic.
@@ -727,30 +730,60 @@ async fn main() -> Result<(), Box<dyn Error>> {
         env::set_current_dir(fileroot).expect("Invalid --set-cwd argument");
     }
 
+    // For local development, see whether the config file exists in the current directory.
+    // If not, a developer may have launched the server from the project root directory.
+    // In that case, change the working directory to the `server/` directory.
+    if matches!(std::fs::exists(SERVER_CONFIG_FILENAME), Ok(false)) {
+        let configpath = Path::new("server").join(SERVER_CONFIG_FILENAME);
+        if matches!(configpath.try_exists(), Ok(true)) {
+            env::set_current_dir(Path::new("server"))
+                .expect("failed to change to server directory");
+        }
+    }
+
     // Populate std::env with the contents of any .env file.
-    dotenvy::from_filename("server.env").expect("Unable to find server.env in current directory");
+    dotenvy::from_filename(SERVER_CONFIG_FILENAME).unwrap_or_else(|_| {
+        panic!("Unable to find '{SERVER_CONFIG_FILENAME} in current directory")
+    });
 
-    // Ensure that "STATICDIR" is set.
-    env::var("STATICDIR").expect("STATICDIR envvar not set");
+    // Load the database into memory.
+    let db_load_start = std::time::Instant::now();
+    let opldb = {
+        // Ensure that "STATICDIR" is set.
+        let staticdir = env::var("STATICDIR").expect("STATICDIR envvar not set in config file");
+        let lifters_csv = env::var("LIFTERS_CSV").expect("LIFTERS_CSV not set in config file");
+        let meets_csv = env::var("MEETS_CSV").expect("MEETS_CSV not set in config file");
+        let entries_csv = env::var("ENTRIES_CSV").expect("ENTRIES_CSV not set in config file");
+        let username_map_fst =
+            env::var("USERNAME_MAP_FST").expect("USERNAME_MAP_FST not set in config file");
 
-    // Load the OplDb.
-    let start = std::time::Instant::now();
-    let lifters_csv = env::var("LIFTERS_CSV").expect("LIFTERS_CSV not set");
-    let meets_csv = env::var("MEETS_CSV").expect("MEETS_CSV not set");
-    let entries_csv = env::var("ENTRIES_CSV").expect("ENTRIES_CSV not set");
-    let username_map_fst = env::var("USERNAME_MAP_FST").expect("USERNAMP_MAP_FST not set");
+        let lifters_path = Path::new(&lifters_csv);
+        let meets_path = Path::new(&meets_csv);
+        let entries_path = Path::new(&entries_csv);
+        let username_map_path = Path::new(&username_map_fst);
 
-    let opldb = opldb::OplDb::from_csv(
-        Path::new(&lifters_csv),
-        Path::new(&meets_csv),
-        Path::new(&entries_csv),
-        Path::new(&username_map_fst),
-    )?;
+        // Sanity-check that the OplDb exists, so we can emit helpful development errors.
+        for path in [lifters_path, meets_path, entries_path, username_map_path] {
+            if !matches!(path.try_exists(), Ok(true)) {
+                eprintln!("Error: File {path:?} not found: run `make` from the project root");
+                std::process::exit(1);
+            }
+        }
+        // Sanity-check that client files are available.
+        if !matches!(Path::new(&staticdir).try_exists(), Ok(true)) {
+            eprintln!(
+                "Error: Directory \"{staticdir}\" not found: run `make` from the project root"
+            );
+            std::process::exit(1);
+        }
+
+        opldb::OplDb::from_csv(lifters_path, meets_path, entries_path, username_map_path)?
+    };
 
     println!(
         "DB loaded in {}MB and {:#?} (not counting the GlobalTable).",
         opldb.size_bytes() / 1024 / 1024,
-        start.elapsed()
+        db_load_start.elapsed()
     );
 
     #[cfg(not(test))]
