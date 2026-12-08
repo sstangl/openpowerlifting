@@ -33,4 +33,4 @@ tikv-jemallocator = { workspace = true, optional = true }
 tikv-jemalloc-ctl = { workspace = true, optional = true }
 toml = "1.0"
 unicode-normalization = "0.1.23"
-walkdir = "2"
+walkdir = "3"
