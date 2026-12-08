@@ -140,6 +140,7 @@ DIVISION_MAP = {
     "Master 80-84": "M80-84",
     "Master 80+": "M80+",
     "Master 85+": "M85+",
+    "Adaptive-Cognitive": "Adaptive",
 }
 
 
