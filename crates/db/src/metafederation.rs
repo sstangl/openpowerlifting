@@ -93,8 +93,12 @@ pub enum MetaFederation {
     /// APU, but with international results also.
     #[strum(to_string = "apu")]
     APU,
+    
+    /// AusPL, but with international results also.
+    #[strum(to_string = "auspl")]
+    AusPL,
 
-    /// AusPL Tested
+    /// AusPL Tested, but with international results also.
     #[strum(to_string = "auspl-tested")]
     AusPLTested,
 
@@ -817,7 +821,22 @@ impl MetaFederation {
                     || ((2021..2024).contains(&meet.date.year())
                         && affiliation!(meet, entry, APU, IPF, CommonwealthPF, AsianPF))
             }
-            MetaFederation::AusPLTested => meet.federation == Federation::AusPL && entry.tested,
+            MetaFederation::AusPL => {
+                meet.federation == Federation::AusPL
+                    || (
+                        meet.federation.sanctioning_body(meet.date).is_some_and(|b| b == Federation::IPL)
+                            && entry.lifter_country.is_some_and(|c| c == Country::Australia)
+                    )
+            }
+            MetaFederation::AusPLTested => {
+                (
+                    meet.federation == Federation::AusPL
+                        || (
+                            meet.federation.sanctioning_body(meet.date).is_some_and(|b| b == Federation::IPL)
+                                && entry.lifter_country.is_some_and(|c| c == Country::Australia)
+                        )
+                ) && entry.tested
+            }
             MetaFederation::UKPUTested => meet.federation == Federation::UKPU && entry.tested,
             MetaFederation::NZPUTested => meet.federation == Federation::NZPU && entry.tested,
             MetaFederation::AWPC => meet.federation == Federation::WPC && entry.tested,

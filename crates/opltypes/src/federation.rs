@@ -3344,8 +3344,9 @@ impl Federation {
             Federation::AusDFPF => Some(Federation::WDFPF),
             Federation::AusPF => Some(Federation::IPF),
             Federation::AusPL => {
-                // AusPL dropped affiliation due to harassment scandals in the USA affiliate.
-                if date >= date!(2023-02-08) {
+                // AusPL dropped affiliation due to harassment scandals in the USA affiliate,
+                // then returned
+                if date >= date!(2023-02-08) || date <= date!(2026-02-26) {
                     None
                 } else {
                     Some(Federation::IPL)
