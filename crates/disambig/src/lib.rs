@@ -152,12 +152,6 @@ fn calculate_heuristic_score<E: DisambigEntry>(a: &E, b: &E) -> Score {
     score += score_team(a, b);
     score += score_age(a, b);
     score += score_bodyweight(a, b);
-    dbg!(
-        a.federation(),
-        b.federation(),
-        score,
-        score_bodyweight(a, b)
-    );
     // TODO: look for lift similarities
     // TODO: look for equipment similarities (mostly for single-ply)
     score
