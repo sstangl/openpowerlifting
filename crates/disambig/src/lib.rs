@@ -29,6 +29,7 @@ pub trait DisambigEntry {
     fn birth_date(&self) -> Option<Date>;
     fn birth_year(&self) -> Option<u32>;
     fn age(&self) -> Age;
+    fn bodyweight_kg(&self) -> WeightKg;
 
     // TODO: We only really need a bad hash of the team name, to save memory.
     fn team(&self) -> Option<&str>;
@@ -150,6 +151,15 @@ fn calculate_heuristic_score<E: DisambigEntry>(a: &E, b: &E) -> Score {
     score += score_sex(a, b);
     score += score_team(a, b);
     score += score_age(a, b);
+    score += score_bodyweight(a, b);
+    dbg!(
+        a.federation(),
+        b.federation(),
+        score,
+        score_bodyweight(a, b)
+    );
+    // TODO: look for lift similarities
+    // TODO: look for equipment similarities (mostly for single-ply)
     score
 }
 
@@ -298,5 +308,32 @@ fn score_age<E: DisambigEntry>(a: &E, b: &E) -> Score {
         }
     }
 
-    Score(0)
+    Score::NO_CONTRADICTION
+}
+
+fn score_bodyweight<E: DisambigEntry>(a: &E, b: &E) -> Score {
+    let (a_bw, b_bw) = (a.bodyweight_kg(), b.bodyweight_kg());
+
+    // If an entry doesn't have bodyweight information somehow, ignore it.
+    if a_bw.is_zero() || b_bw.is_zero() {
+        return Score::NO_CONTRADICTION;
+    }
+
+    // If bodyweights differ significantly, assign an increasing penalty.
+    let delta = f32::abs(f32::from(a_bw) - f32::from(b_bw));
+    if delta >= 20.0 {
+        return Score(-3 * (delta as i32));
+    }
+
+    // If a bodyweight is higher than average, assign greater meaning.
+    // This is because heavyweight lifters are rarer.
+    //
+    // Lightweight lifters could be included too, but needs to account for
+    // many lightweight women.
+    if a_bw > WeightKg::from_i32(120) || b_bw > WeightKg::from_i32(120) {
+        return Score(25 * (20.0 - delta) as i32);
+    }
+
+    // Otherwise, assign a mildly positive score based on distance, as a little bias.
+    Score(3 * (20.0 - delta) as i32)
 }

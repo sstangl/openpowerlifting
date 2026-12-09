@@ -129,6 +129,9 @@ impl disambig::DisambigEntry for TestRow {
     fn age(&self) -> Age {
         self.age
     }
+    fn bodyweight_kg(&self) -> WeightKg {
+        self.bodyweight_kg
+    }
     fn team(&self) -> Option<&str> {
         self.team.as_deref()
     }

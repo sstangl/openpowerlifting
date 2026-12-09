@@ -54,6 +54,9 @@ impl<'a> disambig::DisambigEntry for DisambigRow<'a> {
     fn age(&self) -> Age {
         self.entry.age
     }
+    fn bodyweight_kg(&self) -> WeightKg {
+        self.entry.bodyweightkg
+    }
     fn team(&self) -> Option<&str> {
         self.entry.team.as_deref()
     }
