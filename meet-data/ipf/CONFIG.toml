@@ -64,6 +64,8 @@
     sex = "F"
 
 [exemptions]
+    # The 2016 Special Olympics demonstration used ability groups rather than weight classes.
+    1606 = ["ExemptWeightClassConsistency"]
     7201 = ["ExemptWeightClassConsistency"]
     7301 = ["ExemptWeightClassConsistency"]
     7401 = ["ExemptWeightClassConsistency"]

@@ -1,13 +1,203 @@
-Name,Team,Country,Sex,BirthYear,Division,WeightClassKg,BodyweightKg,Bench1Kg,Bench2Kg,Bench3Kg,Best3BenchKg,TotalKg,Place,Event,Equipment,BirthDate
-Prathiksha Prathiksha,Mangalore University,India,F,1998,University,84+,106.17,-135,135,145,145,145,1,B,Single-ply,
-Maritoni Elline Neri,University of the Philippines,Philippines,F,2002,University,63,61.26,87.5,100,105,105,105,1,B,Single-ply,
-Prathiksha Prathiksha,Mangalore University,India,F,1998,University,84+,104.66,85,90,95,95,95,1,B,Raw,
-Murtadha Al-Rubaye,Diyala University,Iraq,M,2000,University,93,83.15,-100,100,110,110,110,1,B,Single-ply,
-Mohammed Al-Jorani,Diyala University,Iraq,M,2000,University,66,65.98,85,90,100,100,100,2,B,Single-ply,
-Mustafa Al-Majmaie,Diyala University,Iraq,M,2001,University,83,74.02,80,90,100,100,100,1,B,Single-ply,
-Ibrahim Kamil,Diyala University,Iraq,M,2001,University,105,93.3,110,120,125,125,125,1,B,Single-ply,
-Naktal Majeed,Diyala University,Iraq,M,2002,University,66,63.83,105,110,112.5,112.5,112.5,1,B,Single-ply,
-Mohammedalsadeq Jabbar,Islamic University College Najaf,Iraq,M,2003,University,66,64.37,80,87.5,-97.5,87.5,87.5,3,B,Single-ply,
-Al-Fatlawe Abdullah,AL-MUSTAQBAL UNIVERSITY COLLEGE,Iraq,M,2000,University,93,92.5,130,135,140,140,140,1,B,Raw,
-Vikram Sriramulu,Madurai Kamaraj University,India,M,2004,University,74,71.53,110,-120,-120,110,110,1,B,Raw,
-Nafea Abbas,Hilla University,Iraq,M,2005,University,120,108.49,-120,120,125,125,125,1,B,Raw,
+Name,Team,Country,Sex,BirthYear,Division,WeightClassKg,BodyweightKg,Bench1Kg,Bench2Kg,Bench3Kg,Best3BenchKg,TotalKg,Place,Event,Equipment,BirthDate,Squat1Kg,Squat2Kg,Squat3Kg,Best3SquatKg,Deadlift1Kg,Deadlift2Kg,Deadlift3Kg,Best3DeadliftKg
+Prathiksha Prathiksha,Mangalore University,India,F,1998,University,84+,106.17,-135,135,145,145,145,1,B,Single-ply,,,,,,,,,
+Maritoni Elline Neri,University of the Philippines,Philippines,F,2002,University,63,61.26,87.5,100,105,105,105,1,B,Single-ply,,,,,,,,,
+Prathiksha Prathiksha,Mangalore University,India,F,1998,University,84+,104.66,85,90,95,95,95,1,B,Raw,,,,,,,,,
+Murtadha Al-Rubaye,Diyala University,Iraq,M,2000,University,93,83.15,-100,100,110,110,110,1,B,Single-ply,,,,,,,,,
+Mohammed Al-Jorani,Diyala University,Iraq,M,2000,University,66,65.98,85,90,100,100,100,2,B,Single-ply,,,,,,,,,
+Mustafa Al-Majmaie,Diyala University,Iraq,M,2001,University,83,74.02,80,90,100,100,100,1,B,Single-ply,,,,,,,,,
+Ibrahim Kamil,Diyala University,Iraq,M,2001,University,105,93.3,110,120,125,125,125,1,B,Single-ply,,,,,,,,,
+Naktal Majeed,Diyala University,Iraq,M,2002,University,66,63.83,105,110,112.5,112.5,112.5,1,B,Single-ply,,,,,,,,,
+Mohammedalsadeq Jabbar,Islamic University College Najaf,Iraq,M,2003,University,66,64.37,80,87.5,-97.5,87.5,87.5,3,B,Single-ply,,,,,,,,,
+Al-Fatlawe Abdullah,AL-MUSTAQBAL UNIVERSITY COLLEGE,Iraq,M,2000,University,93,92.5,130,135,140,140,140,1,B,Raw,,,,,,,,,
+Vikram Sriramulu,Madurai Kamaraj University,India,M,2004,University,74,71.53,110,-120,-120,110,110,1,B,Raw,,,,,,,,,
+Nafea Abbas,Hilla University,Iraq,M,2005,University,120,108.49,-120,120,125,125,125,1,B,Raw,,,,,,,,,
+Yakov Ionin,,Kazakhstan,M,1986,Open,74,73.3,165,-170,-170,165,165,1,B,Raw,,,,,,,,,
+Ching-Lun Lin,,Taiwan,M,1991,Open,74,72.1,130,137.5,-142.5,137.5,137.5,2,B,Raw,,,,,,,,,
+Sergey Yudchenko,,Kazakhstan,M,1996,Open,83,80.8,-190,190,-195,190,190,1,B,Raw,,,,,,,,,
+Alexandr Emchenko,,Kazakhstan,M,1990,Open,93,84.3,-195,-195,-195,,,DQ,B,Raw,,,,,,,,,
+Askar Turysbekov,,Kazakhstan,M,1991,Open,105,102.25,-180,190,-192.5,190,190,1,B,Raw,,,,,,,,,
+Yosuke Horiguchi,,Japan,M,1993,Open,105,101.95,182.5,-190,-192.5,182.5,182.5,2,B,Raw,,,,,,,,,
+Andrey Altaibaev,,Kazakhstan,M,1972,Open,120,112.65,130,140,150,150,150,1,B,Raw,,,,,,,,,
+Samuel Meshilinie,,South Africa,M,2006,Sub-Juniors,53,52,70,75,77.5,77.5,77.5,1,B,Raw,,,,,,,,,
+Denis Lazarek,,Kazakhstan,M,2007,Sub-Juniors,53,51.65,50,57.5,65,65,65,2,B,Raw,,,,,,,,,
+Pyotr Melnikov,,Kazakhstan,M,2007,Sub-Juniors,59,59,55,65,-80,65,65,1,B,Raw,,,,,,,,,
+Ferde Botha,,South Africa,M,2008,Sub-Juniors,66,65.95,85,90,95,95,95,1,B,Raw,,,,,,,,,
+Brandon Loock,,South Africa,M,2006,Sub-Juniors,66,64.8,80,85,87.5,87.5,87.5,2,B,Raw,,,,,,,,,
+Alex Collocott,,South Africa,M,2008,Sub-Juniors,74,70.25,102.5,105,110,110,110,1,B,Raw,,,,,,,,,
+Med Karim Hanachi,,Algeria,M,2008,Sub-Juniors,74,72.5,-87.5,87.5,100,100,100,2,B,Raw,,,,,,,,,
+Micah Naidoo,,South Africa,M,2008,Sub-Juniors,74,72.1,85,90,97.5,97.5,97.5,3,B,Raw,,,,,,,,,
+Jhanco Viljoen,,South Africa,M,2006,Sub-Juniors,93,85.7,130,135,-140,135,135,1,B,Raw,,,,,,,,,
+Timur Zharmenov,,Kazakhstan,M,2005,Juniors,66,64.35,70,80,85,85,85,1,B,Raw,,,,,,,,,
+Dmitriy Kim,,Kazakhstan,M,2002,Juniors,93,86.9,100,110,115,115,115,1,B,Raw,,,,,,,,,
+Andrey Altaybayev,,Kazakhstan,M,2003,Juniors,120,117.05,90,-95,95,95,95,1,B,Raw,,,,,,,,,
+Steven Coleman,,South Africa,M,1979,Masters 1,66,65.95,117.5,122.5,125,125,125,1,B,Raw,,,,,,,,,
+Ricardo Fitzpatrick,,South Africa,M,1980,Masters 1,83,79.85,140,-150,150,150,150,1,B,Raw,,,,,,,,,
+David Jacobsz,,South Africa,M,1981,Masters 1,93,92.95,160,170,-177.5,170,170,1,B,Raw,,,,,,,,,
+Denis Zharmenov,,Kazakhstan,M,1978,Masters 1,93,84.35,80,90,95,95,95,2,B,Raw,,,,,,,,,
+Saber Kebab,,Algeria,M,1976,Masters 1,105,99.05,175,182.5,190,190,190,1,B,Raw,,,,,,,,,
+Nasir Sayyed,,India,M,1976,Masters 1,120,105.4,115,127.5,135,135,135,1,B,Raw,,,,,,,,,
+Simon Breetzke,,South Africa,M,1978,Masters 1,120+,155.9,175,-185,-185,175,175,1,B,Raw,,,,,,,,,
+Koekemoer Werner,,South Africa,M,1976,Masters 1,120+,187.2,150,160,-162.5,160,160,2,B,Raw,,,,,,,,,
+Yaniv Lacob,,South Africa,M,1974,Masters 2,74,73.3,110,112.5,-115,112.5,112.5,1,B,Raw,,,,,,,,,
+Hamid Jamal #2,,Morocco,M,1971,Masters 2,93,89.4,75,80,85,85,85,1,B,Raw,,,,,,,,,
+Vijaya Kanchan,,India,M,1968,Masters 2,105,103.4,-125,125,132.5,132.5,132.5,1,B,Raw,,,,,,,,,
+Nicholas Ingel,,South Africa,M,1971,Masters 2,105,104.05,85,105,-127.5,105,105,2,B,Raw,,,,,,,,,
+Hermanus de Beer,,South Africa,M,1970,Masters 2,120,112.2,130,140,152.5,152.5,152.5,1,B,Raw,,,,,,,,,
+John Crain,,South Africa,M,1969,Masters 2,120+,126.75,165,175,-185,175,175,1,B,Raw,,,,,,,,,
+JC Bruce,,South Africa,M,1963,Masters 3,66,65.55,80,82.5,-87.5,82.5,82.5,1,B,Raw,,,,,,,,,
+Dan Oppenheim,,South Africa,M,1945,Masters 4,83,80.6,80,87.5,92.5,92.5,92.5,1,B,Raw,,,,,,,,,
+Bryce Sillitoe,,South Africa,M,2001,SOI,120+,144.15,80,87.5,95,95,95,1,B,Raw,,,,,,,,,
+Geeta Teotia,,India,F,1990,Open,84+,91.6,75,85,90,90,90,1,B,Raw,,,,,,,,,
+Marina Altaibaeva,,Kazakhstan,F,1973,Open,84+,121.55,35,40,50,50,50,2,B,Raw,,,,,,,,,
+Jana Fox,,South Africa,F,2007,Sub-Juniors,63,61.4,50,52.5,55,55,55,1,B,Raw,,,,,,,,,
+Gauri Ghodekar,,India,F,1983,Masters 1,84,79.75,52.5,57.5,60,60,60,1,B,Raw,,,,,,,,,
+Pooja Deshpande,,India,F,1982,Masters 1,84+,101.4,55,57.5,62.5,62.5,62.5,1,B,Raw,,,,,,,,,
+Kyosuke Yoshioka,,Japan,M,1999,Open,59,58.85,-140,-140,140,140,575,1,SBD,Raw,,187.5,202.5,212.5,212.5,202.5,222.5,-237.5,222.5
+Tatsuya Kawashima,,Japan,M,1993,Open,66,65.95,-170,170,-180,170,610,1,SBD,Raw,,210,215,,215,225,-240,-240,225
+Brocka Scotty,,Nauru,M,1999,Open,74,73.05,147.5,155,160,160,692.5,1,SBD,Raw,,240,255,262.5,262.5,260,-270,270,270
+Ruben van der Linde,,South Africa,M,1998,Open,74,73.15,130,135,-140,135,625,2,SBD,Raw,,215,225,230,230,240,255,260,260
+Masaya Kuniyoshi,,Japan,M,1996,Open,74,73.6,135,-142.5,-142.5,135,625,3,SBD,Raw,,220,237.5,-242.5,237.5,240,252.5,-257.5,252.5
+Ching-Lun Lin,,Taiwan,M,1991,Open,74,72.3,135,140,145,145,607.5,4,SBD,Raw,,180,200,210,210,240,252.5,-265,252.5
+Nacer Bendjedou,,Algeria,M,1993,Open,74,73.45,115,-125,125,125,607.5,5,SBD,Raw,,-212.5,212.5,-225,212.5,250,270,-287.5,270
+Leonardo Gomes,,South Africa,M,2000,Open,74,73.05,125,130,-132.5,130,560,6,SBD,Raw,,180,195,-202.5,195,225,235,-247.5,235
+Nitram Dagagio,,Nauru,M,2000,Open,83,82.2,-167.5,167.5,177.5,177.5,712.5,1,SBD,Raw,,250,-265,265,265,247.5,265,270,270
+Yasuhiro Tsuchida,,Japan,M,1998,Open,83,82.75,140,-150,150,150,690,2,SBD,Raw,,225,235,-245,235,280,305,-327.5,305
+Nkosinathi Ntuli,,South Africa,M,1997,Open,93,91.95,140,155,,155,715,1,SBD,Raw,,240,245,250,250,280,300,310,310
+Joshua Wilkins,,South Africa,M,2000,Open,93,89.75,152.5,160,-165,160,677.5,2,SBD,Raw,,210,220,227.5,227.5,270,290,-300,290
+Yosuke Horiguchi,,Japan,M,1993,Open,93,92.95,170,-180,180,180,672.5,3,SBD,Raw,,242.5,250,-255,250,225,242.5,-250,242.5
+Kemeshan Naicker,,South Africa,M,1995,Open,105,104.55,150,160,-170,160,670,1,SBD,Raw,,220,235,240,240,220,270,-300,270
+Yacine Bendjeddou,,Algeria,M,1989,Open,120,109.1,175,-185,185,185,845,1,SBD,Raw,,310,325,-335,325,310,325,335,335
+Daine Groenewald,,South Africa,M,1991,Open,120,118.8,150,160,-165,160,702.5,2,SBD,Raw,,235,247.5,252.5,252.5,270,290,-300,290
+Stefan Schroder,,South Africa,M,1992,Open,120+,143.35,185,,,185,785,1,SBD,Raw,,265,290,-300,290,270,302.5,310,310
+Wei-Chun Cheng,,Taiwan,M,2006,Sub-Juniors,53,52.85,70,75,77.5,77.5,342.5,1,SBD,Raw,,100,110,115,115,137.5,145,150,150
+Samuel Meshilinie,,South Africa,M,2006,Sub-Juniors,53,51.9,70,75,-77.5,75,330,2,SBD,Raw,,90,100,105,105,130,140,150,150
+Yu--Chi Chen,,Taiwan,M,2006,Sub-Juniors,59,58.9,117.5,125,130,130,520,1,SBD,Raw,,170,180,185,185,197.5,205,-210,205
+Denis Lazarek,,Kazakhstan,M,2007,Sub-Juniors,59,53.05,55,62.5,65,65,270,2,SBD,Raw,,80,90,100,100,80,95,105,105
+Bo-Jun Peng,,Taiwan,M,2007,Sub-Juniors,66,64.6,100,115,-122.5,115,555,1,SBD,Raw,,210,220,-231,220,202.5,220,-222.5,220
+Jaden Madhav,,South Africa,M,2007,Sub-Juniors,66,61.85,70,80,87.5,87.5,457.5,2,SBD,Raw,,160,167.5,170,170,-180,180,200,200
+Pyotr Melnikov,,Kazakhstan,M,2007,Sub-Juniors,66,61.6,65,75,80,80,350,3,SBD,Raw,,110,120,130,130,130,140,-145,140
+Yu-Sung Hu,,Taiwan,M,2007,Sub-Juniors,74,72.1,100,105,110,110,610,1,SBD,Raw,,210,215,-220,215,260,270,285,285
+Zhong-Zhe Su,,Taiwan,M,2006,Sub-Juniors,74,73.7,95,-102.5,-105,95,602.5,2,SBD,Raw,,215,225,232.5,232.5,250,275,-285.5,275
+Alex Collocott,,South Africa,M,2008,Sub-Juniors,74,70.15,105,110,-115,110,435,3,SBD,Raw,,145,-155,155,155,160,170,-180,170
+Ryan Sutton #3,,South Africa,M,2007,Sub-Juniors,83,81.35,120,125,-130,125,405,1,SBD,Raw,,205,215,-225,215,65,-67.5,,65
+Eduard Retief,,South Africa,M,2006,Sub-Juniors,93,91.55,-145,145,155,155,620,1,SBD,Raw,,180,190,200,200,245,265,-267.5,265
+Janco Du Plooy,,South Africa,M,2006,Sub-Juniors,93,91.75,125,-135,-135,125,555,2,SBD,Raw,,195,205,-210,205,205,225,-235,225
+Zaid Niemand,,South Africa,M,2006,Sub-Juniors,105,102.85,125,132.5,-140,132.5,522.5,1,SBD,Raw,,170,180,-190,180,180,200,210,210
+Scott Pornss,,South Africa,M,2001,Juniors,74,72.65,150,155,160,160,665,1,SBD,Raw,,210,220,-230,220,260,285,-300,285
+Thapelo Motlhako,,South Africa,M,2001,Juniors,74,73.6,130,-140,-140,130,590,2,SBD,Raw,,180,195,200,200,240,260,,260
+Eilim Avishai,,South Africa,M,2004,Juniors,83,82.6,122.5,157.5,160,160,610,1,SBD,Raw,,207.5,-217.5,217.5,217.5,,222.5,232.5,232.5
+Matthew Palmer,,South Africa,M,2003,Juniors,83,81.35,122.5,127.5,-132.5,127.5,582.5,2,SBD,Raw,,207.5,215,,215,240,-260,-267.5,240
+Ryno Du Plessis,,South Africa,M,2001,Juniors,105,102.45,130,145,152.5,152.5,677.5,1,SBD,Raw,,250,260,275,275,230,245,250,250
+Yung-Chin Huang,,Taiwan,M,2005,Juniors,120,112.2,150,160,,160,720,1,SBD,Raw,,270,280,,280,260,-280,280,280
+Simon Curtain,,South Africa,M,2002,Juniors,120,114.05,130,137.5,142.5,142.5,650,2,SBD,Raw,,200,212.5,-220,212.5,275,295,-312.5,295
+Andrey Altaybayev,,Kazakhstan,M,2003,Juniors,120,116.9,90,100,105,105,400,3,SBD,Raw,,100,115,125,125,100,120,170,170
+Steven Diema,,Nauru,M,1976,Masters 1,83,82.5,130,140,-142.5,140,552.5,1,SBD,Raw,,-200,207.5,212.5,212.5,180,195,200,200
+Zhi-Hao Chen,,Taiwan,M,1982,Masters 1,83,79.55,110,112.5,-120,112.5,497.5,2,SBD,Raw,,170,185,-197.5,185,170,195,200,200
+Lemuel Mncube,,South Africa,M,1984,Masters 1,93,91.35,110,117.5,,117.5,517.5,1,SBD,Raw,,180,190,-195,190,170,210,-222.5,210
+Hichem Hannachi,,Algeria,M,1977,Masters 1,93,91.7,75,82.5,-90,82.5,357.5,2,SBD,Raw,,112.5,-127.5,-127.5,112.5,130,162.5,-185,162.5
+Elton Scotty,,Nauru,M,1979,Masters 1,105,100.95,160,170,172.5,172.5,672.5,1,SBD,Raw,,250,270,-280,270,220,230,-260,230
+Edlyn Serge,,South Africa,M,1984,Masters 1,105,104.1,145,-150,-150,145,615,2,SBD,Raw,,210,-220,-220,210,260,-270,,260
+Dominic Reweru,,Nauru,M,1978,Masters 1,120,117.75,147.5,-162.5,162.5,162.5,665,1,SBD,Raw,,230,-250,250,250,222.5,240,252.5,252.5
+Newton Mudau,,South Africa,M,1981,Masters 1,120,119.5,165,175,-180,175,665,2,SBD,Raw,,235,250,-255,250,220,235,240,240
+Madikane Faku,,South Africa,M,1975,Masters 1,120,115.35,-75,85,90,90,605,3,SBD,Raw,,225,235,-245,235,270,280,-290,280
+Yaniv Lacob,,South Africa,M,1974,Masters 2,74,72.4,85,110,-115,110,412.5,1,SBD,Raw,,105,-125,135,135,125,150,167.5,167.5
+Aissa Boutarfa,,Algeria,M,1970,Masters 2,83,82.7,72.5,82.5,-95,82.5,427.5,1,SBD,Raw,,132.5,142.5,162.5,162.5,142.5,162.5,182.5,182.5
+Spencer Tannang,,Nauru,M,1974,Masters 2,105,103.85,137.5,-147.5,147.5,147.5,617.5,1,SBD,Raw,,220,232.5,250,250,190,200,220,220
+Derek Hayden,,South Africa,M,1968,Masters 2,105,104.1,115,122.5,-127.5,122.5,467.5,2,SBD,Raw,,135,155,165,165,150,170,180,180
+Hermanus de Beer,,South Africa,M,1970,Masters 2,120,113.1,140,150,152.5,152.5,637.5,1,SBD,Raw,,180,197.5,215,215,240,255,270,270
+Denis Bensch,,South Africa,M,1965,Masters 2,120,118.8,135,145,-150,145,632.5,2,SBD,Raw,,215,235,242.5,242.5,220,235,245,245
+Pieter Schoeman,,South Africa,M,1969,Masters 2,120+,132.25,140,150,155,155,610,1,SBD,Raw,,205,215,225,225,205,225,230,230
+Tommie de Nysschen,,South Africa,M,1963,Masters 3,93,84.1,132.5,137.5,147.5,147.5,457.5,1,SBD,Raw,,135,145,150,150,140,150,160,160
+Dan Oppenheim,,South Africa,M,1945,Masters 4,83,81.1,80,90,95,95,410,1,SBD,Raw,,120,130,135,135,150,170,180,180
+Bryce Sillitoe,,South Africa,M,2001,SOI,120+,143,80,90,97.5,97.5,330,1,SBD,Raw,,90,100,112.5,112.5,95,110,120,120
+Hui-Ling Fang,,Taiwan,F,1989,Open,47,46.15,55,60,62.5,62.5,327.5,1,SBD,Raw,,105,110,115,115,140,145,150,150
+Sybil Sohail,,Pakistan,F,1991,Open,52,51.25,30,35,40,40,200,1,SBD,Raw,,-60,-75,75,75,70,80,85,85
+Rosan van Wyngaard,,South Africa,F,1986,Open,57,55.95,55,57.5,60,60,320,1,SBD,Raw,,95,100,105,105,145,-152.5,155,155
+Hannah Langman,,South Africa,F,1999,Open,57,56.75,55,57.5,-60,57.5,320,2,SBD,Raw,,115,120,125,125,120,132.5,137.5,137.5
+Yen-Tzu Huang,,Taiwan,F,1992,Open,63,59.2,90,100,112.5,112.5,417.5,1,SBD,Raw,,130,140,-145,140,140,155,165,165
+Chantel Dreyer,,South Africa,F,1986,Open,63,62.6,50,55,60,60,315,2,SBD,Raw,,120,-130,-130,120,125,135,-145,135
+Sasha Gadney,,South Africa,F,1995,Open,69,66.55,95,100,-102.5,100,420,1,SBD,Raw,,145,-155,-162.5,145,165,175,-185,175
+Ching-Fang Chang,,Taiwan,F,1977,Open,69,68.35,80,87.5,92.5,92.5,412.5,2,SBD,Raw,,130,142.5,152.5,152.5,150,167.5,-182.5,167.5
+Vleen Serge,,South Africa,F,1986,Open,76,74.8,65,67.5,-72.5,67.5,375,1,SBD,Raw,,130,137.5,-142.5,137.5,150,160,170,170
+Hsiao-Yu Lin,,Taiwan,F,2000,Open,76,70.55,40,46.5,50,50,310,2,SBD,Raw,,115,-132.5,-132.5,115,125,135,145,145
+Megan Wright,,South Africa,F,2000,Open,84+,103.59,85,92.5,97.5,97.5,492.5,1,SBD,Raw,,185,195,-207.5,195,187.5,200,-207.5,200
+Marina van der Linde,,South Africa,F,1983,Open,84+,103.75,92.5,97.5,100,100,485,2,SBD,Raw,,160,170,180,180,185,197.5,205,205
+Syue-En Chen,,Taiwan,F,2009,Sub-Juniors,57,54.85,55,-60,-60,55,305,1,SBD,Raw,,120,-127.5,-127.5,120,115,125,130,130
+Joanna Ridgard,,South Africa,F,2007,Sub-Juniors,57,55.64,40,45,-47.5,45,215,2,SBD,Raw,,60,65,-67.5,65,85,100,105,105
+Karamyn Naicker,,South Africa,F,2009,Sub-Juniors,57,53.75,32.5,35,-37.5,35,207.5,3,SBD,Raw,,75,77.5,-80,77.5,95,-100,-102.5,95
+Mijuane de Wet,,South Africa,F,2006,Sub-Juniors,63,62.75,60,70,72.5,72.5,390,1,SBD,Raw,,145,-155,-161.5,145,145,160,172.5,172.5
+Zi-En Qiu,,Taiwan,F,2006,Sub-Juniors,69,65.9,55,-62.5,-62.5,55,320,1,SBD,Raw,,130,140,-145,140,110,120,125,125
+Chanté Mulder,,South Africa,F,2006,Sub-Juniors,69,67.85,60,62.5,-65,62.5,315,2,SBD,Raw,,110,117.5,-122.5,117.5,135,-140,-142.5,135
+Roechelle Van der Merwe,,South Africa,F,2006,Sub-Juniors,76,72.9,65,-72.5,-72.5,65,370,1,SBD,Raw,,125,135,142.5,142.5,145,155,162.5,162.5
+Jaymee Cooper,,South Africa,F,2006,Sub-Juniors,76,75.3,60,65,-67.5,65,357.5,2,SBD,Raw,,125,137.5,-142.5,137.5,140,150,155,155
+Simone van der Merwe,,South Africa,F,2007,Sub-Juniors,84+,89.35,50,55,60,60,330,1,SBD,Raw,,120,130,-137.5,130,130,140,-142.5,140
+Veronika Sohail,,Pakistan,F,2002,Juniors,57,52.05,27.5,32.5,35,35,215,1,SBD,Raw,,70,72.5,80,80,80,95,100,100
+Marianka Fourie,,South Africa,F,2002,Juniors,76,74.5,55,60,62.5,62.5,337.5,1,SBD,Raw,,115,125,130,130,145,-172.5,-172.5,145
+Hsin-Ying Li,,Taiwan,F,2005,Juniors,84+,107.65,70,77.5,-82.5,77.5,415,1,SBD,Raw,,150,162.5,170,170,150,160,167.5,167.5
+Kuan-Bei Lin,,Taiwan,F,1984,Masters 1,47,46.25,40,45,-50,45,227.5,1,SBD,Raw,,70,77.5,82.5,82.5,90,100,-110,100
+Chiao-Lin Chang,,Taiwan,F,1979,Masters 1,57,56.4,40,45,-50,45,257.5,1,SBD,Raw,,95,105,107.5,107.5,105,-115,-115,105
+Chia-Chi Chi,,Taiwan,F,1975,Masters 1,63,62.1,60,70,-80,70,280,1,SBD,Raw,,60,70,80,80,100,115,130,130
+Jodi Poxon,,South Africa,F,1975,Masters 1,76,75.65,60,62.5,-65,62.5,292.5,1,SBD,Raw,,-110,-110,110,110,110,120,-127.5,120
+Lauren Jones,,South Africa,F,1977,Masters 1,84+,121.25,75,82.5,87.5,87.5,447.5,1,SBD,Raw,,160,-170,177.5,177.5,150,167.5,182.5,182.5
+Michele Townsend,,South Africa,F,1976,Masters 1,84+,120.25,55,60,62.5,62.5,357.5,2,SBD,Raw,,110,120,125,125,140,165,170,170
+Elisabeth Barry,,South Africa,F,1973,Masters 2,52,51.85,35,37.5,-40,37.5,237.5,1,SBD,Raw,,75,80,85,85,105,115,-120,115
+Buyisile Ngubane,,South Africa,F,1974,Masters 2,84+,103.7,47.5,52.5,55,55,320,1,SBD,Raw,,100,110,115,115,125,145,150,150
+Tsai-Wei Lee,,Taiwan,F,1961,Masters 3,69,66.85,42.5,47.5,-52.5,47.5,267.5,1,SBD,Raw,,85,95,102.5,102.5,95,110,117.5,117.5
+Yakov Ionin,,Kazakhstan,M,1986,Open,83,75.35,180,190,200,200,200,1,B,Single-ply,,,,,,,,,
+Alexandr Emchenko,,Kazakhstan,M,1990,Open,93,84.9,210,230,-235,230,230,1,B,Single-ply,,,,,,,,,
+Yosuke Horiguchi,,Japan,M,1993,Open,105,101.65,-255,-260,270,270,270,1,B,Single-ply,,,,,,,,,
+Askar Turysbekov,,Kazakhstan,M,1991,Open,105,102.15,200,215,230,230,230,2,B,Single-ply,,,,,,,,,
+Andrey Altaibaev,,Kazakhstan,M,1972,Open,120,112.5,210,225,-235,225,225,1,B,Single-ply,,,,,,,,,
+Simon Breetzke,,South Africa,M,1978,Open,120+,154.9,255,270,282.5,282.5,282.5,1,B,Single-ply,,,,,,,,,
+John Crain,,South Africa,M,1969,Open,120+,126.9,220,235,-257.5,235,235,2,B,Single-ply,,,,,,,,,
+Denis Lazarek,,Kazakhstan,M,2007,Sub-Juniors,53,51.5,60,65,70,70,70,1,B,Single-ply,,,,,,,,,
+Pyotr Melnikov,,Kazakhstan,M,2007,Sub-Juniors,59,58.45,70,77.5,82.5,82.5,82.5,1,B,Single-ply,,,,,,,,,
+Ferde Botha,,South Africa,M,2006,Sub-Juniors,66,65.75,90,97.5,105,105,105,1,B,Single-ply,,,,,,,,,
+Timur Zharmenov,,Kazakhstan,M,2005,Juniors,66,64.15,70,-80,87.5,87.5,87.5,1,B,Single-ply,,,,,,,,,
+Dmitriy Kim,,Kazakhstan,M,2002,Juniors,93,86.95,100,110,117.5,117.5,117.5,1,B,Single-ply,,,,,,,,,
+Andrey Altaybayev,,Kazakhstan,M,2003,Juniors,120,116.93,100,,,100,100,1,B,Single-ply,,,,,,,,,
+Denis Zharmenov,,Kazakhstan,M,1978,Masters 1,93,84.55,80,90,100,100,100,1,B,Single-ply,,,,,,,,,
+Feng Tao,,China,M,1978,Masters 1,120,113.95,125,150,-170,150,150,1,B,Single-ply,,,,,,,,,
+Vijaya Kanchan,,India,M,1968,Masters 2,105,103.1,-160,160,180,180,180,1,B,Single-ply,,,,,,,,,
+Hermanus de Beer,,South Africa,M,1970,Masters 2,120,113.15,152.5,165,-175,165,165,1,B,Single-ply,,,,,,,,,
+Akshatha Poojarthy,,India,F,1987,Open,52,51.75,70,80,85,85,85,1,B,Single-ply,,,,,,,,,
+Tejavath Sukanya,,India,F,1995,Open,76,75.2,80,95,-110,95,95,1,B,Single-ply,,,,,,,,,
+Marina Altaibaeva,,Kazakhstan,F,1973,Open,84+,121.65,40,45,,45,45,1,B,Single-ply,,,,,,,,,
+Chanté Mulder,,South Africa,F,2006,Sub-Juniors,69,68,85,90,-92.5,90,90,1,B,Single-ply,,,,,,,,,
+Anika Maree,,South Africa,F,2006,Sub-Juniors,76,74.85,75,77.5,80,80,80,1,B,Single-ply,,,,,,,,,
+Sejal Moikar,,India,F,2002,Juniors,76,71.8,90,100,102.5,102.5,102.5,1,B,Single-ply,,,,,,,,,
+Anushka Khopikar,,India,F,2002,Juniors,84+,92.95,57.5,60,62.5,62.5,62.5,1,B,Single-ply,,,,,,,,,
+Patil Nilima,,India,F,1978,Masters 1,52,50.95,62.5,-67.5,-67.5,62.5,62.5,1,B,Single-ply,,,,,,,,,
+Poonam Kokane,,India,F,1980,Masters 1,69,68.2,-57.5,57.5,60,60,60,1,B,Single-ply,,,,,,,,,
+Kiran Tyagi,,India,F,1980,Masters 1,84,79.95,65,72.5,-77.5,72.5,72.5,1,B,Single-ply,,,,,,,,,
+Heather Leighton,,South Africa,F,1964,Masters 3,69,68.35,65,-67.5,67.5,67.5,67.5,1,B,Single-ply,,,,,,,,,
+Wei-Chun Wu,,Taiwan,M,1990,Open,83,82.45,-240,267.5,-272.5,267.5,840,1,SBD,Single-ply,,280,300,,300,250,272.5,,272.5
+Yosuke Horiguchi,,Japan,M,1993,Open,105,99.3,-260,280,-300,280,815,1,SBD,Single-ply,,245,260,285,285,220,235,250,250
+Haroun Pietersen,,South Africa,M,1987,Open,105,102.7,185,202.5,-210,202.5,775,2,SBD,Single-ply,,285,297.5,-305,297.5,245,255,275,275
+Feng Tao,,China,M,1978,Open,120,114.05,125,150,165,165,600,1,SBD,Single-ply,,170,192.5,210,210,175,205,225,225
+Wei-Chun Cheng,,Taiwan,M,2006,Sub-Juniors,53,52.5,70,80,85,85,372.5,1,SBD,Single-ply,,100,115,127.5,127.5,130,150,160,160
+Denis Lazarek,,Kazakhstan,M,2007,Sub-Juniors,53,51.9,60,72.5,80,80,335,2,SBD,Single-ply,,100,115,125,125,100,110,130,130
+Pyotr Melnikov,,Kazakhstan,M,2007,Sub-Juniors,59,58.4,70,77.5,-85,77.5,397.5,1,SBD,Single-ply,,130,150,-160,150,130,150,170,170
+Soya Ishihara,,Japan,M,2006,Sub-Juniors,66,65,110,120,-125,120,550,1,SBD,Single-ply,,215,225,-235,225,190,205,-212.5,205
+Alex Collocott,,South Africa,M,2008,Sub-Juniors,74,69.65,115,122.5,127.5,127.5,477.5,1,SBD,Single-ply,,150,170,-182.5,170,180,-197.5,-197.5,180
+Shao-Kui Yan,,Taiwan,M,2007,Sub-Juniors,93,86.6,160,172.5,177.5,177.5,700,1,SBD,Single-ply,,260,282.5,,282.5,220,235,240,240
+Guan-Ting Ke,,Taiwan,M,2007,Sub-Juniors,120+,139.6,190,210,,210,848.5,1,SBD,Single-ply,,350,376,,376,250,262.5,-265,262.5
+Bo-Yuan Pan,,Taiwan,M,2003,Juniors,59,58.4,125,135,,135,555,1,SBD,Single-ply,,190,200,,200,205,220,-235,220
+Hung-Yuan Peng,,Taiwan,M,2001,Juniors,74,72.5,135,145,155,155,615,1,SBD,Single-ply,,190,215,225,225,200,220,235,235
+Kohei Sekiguchi,,Japan,M,2001,Juniors,93,91.95,195,-202.5,-202.5,195,647.5,1,SBD,Single-ply,,200,220,240,240,200,212.5,-227.5,212.5
+Andrey Altaybayev,,Kazakhstan,M,2003,Juniors,120,117.2,90,120,-140,120,310,1,SBD,Single-ply,,90,,,90,100,,,100
+Hermanus de Beer,,South Africa,M,1970,Masters 2,120,112.4,150,160,170,170,640,1,SBD,Single-ply,,180,190,200,200,240,255,270,270
+Tommie de Nysschen,,South Africa,M,1963,Masters 3,83,82.85,152.5,162.5,167.5,167.5,482.5,1,SBD,Single-ply,,135,145,152.5,152.5,140,152.5,162.5,162.5
+Dan Oppenheim,,South Africa,M,1945,Masters 4,83,81.55,85,100,-110,100,425,1,SBD,Single-ply,,140,150,155,155,160,170,-185,170
+Sybil Sohail,,Pakistan,F,1991,Open,52,51,35,-40,40,40,220,1,SBD,Single-ply,,80,90,-92.5,90,75,85,90,90
+Zi-Xuan Lin,,Taiwan,F,1991,Open,57,55.65,85,92.5,-97.5,92.5,440,1,SBD,Single-ply,,170,180,-185,180,155,160,167.5,167.5
+Twinkle Sohail,,Pakistan,F,1996,Open,84,76.1,50,55,-57.5,55,267.5,1,SBD,Single-ply,,95,100,102.5,102.5,105,110,-112.5,110
+Ti-Ni Shen,,Taiwan,F,2000,Open,84+,94.3,90,105,112.5,112.5,502.5,1,SBD,Single-ply,,180,200,210,210,160,180,-200,180
+Dong-Le Gu,,Taiwan,F,2007,Sub-Juniors,47,46.2,65,75,-82.5,75,325,1,SBD,Single-ply,,110,-115,115,115,115,130,135,135
+Chanté Mulder,,South Africa,F,2006,Sub-Juniors,69,67.75,85,90,92.5,92.5,380,1,SBD,Single-ply,,140,-145,145,145,135,140,142.5,142.5
+Anika Maree,,South Africa,F,2006,Sub-Juniors,76,74.75,72.5,75,77.5,77.5,337.5,1,SBD,Single-ply,,135,140,145,145,105,110,115,115
+Sin-Wei Gu,,Taiwan,F,2006,Sub-Juniors,84+,120.55,-95,-95,95,95,537.5,1,SBD,Single-ply,,235,255,267.5,267.5,150,165,175,175
+Amruta D Bhagat,,India,F,2001,Juniors,47,46.75,55,62.5,67.5,67.5,322.5,1,SBD,Single-ply,,112.5,117.5,122.5,122.5,117.5,127.5,132.5,132.5
+Veronika Sohail,,Pakistan,F,2002,Juniors,57,52.05,30,35,37.5,37.5,217.5,1,SBD,Single-ply,,75,80,-82.5,80,90,100,-105,100
+Carol Anthony,,South Africa,F,1966,Masters 2,57,55.1,50,52.5,55,55,297.5,1,SBD,Single-ply,,110,-115,117.5,117.5,110,120,125,125
+Marieke van Linge,,South Africa,F,1972,Masters 2,63,62.7,47.5,-52.5,-52.5,47.5,312.5,1,SBD,Single-ply,,112.5,122.5,125,125,120,135,140,140
