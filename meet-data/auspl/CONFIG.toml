@@ -1,7 +1,7 @@
 # AusPL uses exact birthdays for their age classes.
 
 [options]
-    require_manual_disambiguation = true
+    require_manual_disambiguation = false
 
 # ZeroW Pro combines raw and wraps, but normal AusPL meets do not
 [rulesets.zerowpro] 
