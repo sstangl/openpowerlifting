@@ -4571,6 +4571,7 @@ impl Federation {
             LHSPLA => true,         // Louisiana.
             MHSAA => true,          // Mississippi.
             MHSPLA => true,         // Michigan.
+            NMAA => true,           // New Mexico.
             THSPA | THSWPA => true, // Texas.
             WSHSPL => true,         // Washington.
             _ => false,
