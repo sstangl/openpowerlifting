@@ -1,4 +1,4 @@
-Place,WeightClassKg,Sex,Name,BirthYear,BodyweightKg,Team,Squat1Kg,Squat2Kg,Squat3Kg,Best3SquatKg,Bench1Kg,Bench2Kg,Bench3Kg,Best3BenchKg,Deadlift1Kg,Deadlift2Kg,Deadlift3Kg,Best3DeadliftKg,Deadlift4Kg,TotalKg,Event,Equipment,Division
+Place,WeightClassKg,Sex,Name,BirthYear,BodyweightKg,Team,Squat1Kg,Squat2Kg,Squat3Kg,Best3SquatKg,Bench1Kg,Bench2Kg,Bench3Kg,Best3BenchKg,Deadlift1Kg,Deadlift2Kg,Deadlift3Kg,Best3DeadliftKg,Bench4Kg,TotalKg,Event,Equipment,Division
 1,52,M,Herbert Rieder,,51.8,TSV Bad Wörishofen,,,,,-45.0,45.0,50.0,50.0,,,,,,50.0,B,Single-ply,Open
 1,56,M,Manfred Gilgert,,54.9,1. AC Bayreuth,,,,,80.0,85.0,-90.0,85.0,,,,,,85.0,B,Single-ply,Open
 1,60,M,Rupert Wick,,58.7,KSC Frauenaue,,,,,135.0,142.5,-147.5,142.5,,,,,,142.5,B,Single-ply,Open
@@ -7,7 +7,7 @@ Place,WeightClassKg,Sex,Name,BirthYear,BodyweightKg,Team,Squat1Kg,Squat2Kg,Squat
 2,67.5,M,Valerij Enders,,66.5,TSV Bischofsheim,,,,,125.0,127.5,130.0,130.0,,,,,,130.0,B,Single-ply,Open
 1,75,M,Patrick Schiffner,,72.9,KSV Sulzbach Rosenberg,,,,,150.0,157.5,165.0,165.0,,,,,,165.0,B,Single-ply,Open
 2,75,M,Paul Kraft,,72.7,ETSV Würzburg,,,,,150.0,155.0,162.5,162.5,,,,,,162.5,B,Single-ply,Open
-3,75,M,Michaël Blösch,,72.1,AC Power Burgau,,,,,115.0,122.5,127.4,127.4,,,,,,127.4,B,Single-ply,Open
+3,75,M,Michaël Blösch,,72.1,AC Power Burgau,,,,,115.0,122.5,127.5,127.5,,,,,,127.5,B,Single-ply,Open
 4,75,M,Jörg Harmann,,73.0,AC Power Burgau,,,,,87.5,95.0,100.0,100.0,,,,,,100.0,B,Single-ply,Open
 1,82.5,M,Manfred Fischer,,79.2,Turngemeinde Landshut,,,,,162.5,175.0,,175.0,,,,,,175.0,B,Single-ply,Open
 2,82.5,M,Viatcheslav Kozlav,,82.1,AC Kaufbeuren,,,,,150.0,157.5,-160.0,157.5,,,,,,157.5,B,Single-ply,Open
@@ -34,7 +34,7 @@ Place,WeightClassKg,Sex,Name,BirthYear,BodyweightKg,Team,Squat1Kg,Squat2Kg,Squat
 3,125,M,Rolf Faaß,,111.6,STHV Lechfeld,,,,,172.5,182.5,-190.0,182.5,,,,,,182.5,B,Single-ply,Open
 4,125,M,Walter Einwang,,117.7,STC Bavaria Landshut,,,,,150.0,160.0,162.5,162.5,,,,,,162.5,B,Single-ply,Open
 5,125,M,Thomas Meister,,123.5,TSV Katzwang,,,,,152.5,155.0,-160.0,155.0,,,,,,155.0,B,Single-ply,Open
-1,125+,M,Jewgenij Kondraschow,,138.3,1. ASC Nürnberg Süd,,,,,220.0,240.0,245.0,245.0,,,,,,245.0,B,Single-ply,Open
+1,125+,M,Jewgenij Kondraschow,,138.3,1. ASC Nürnberg Süd,,,,,220.0,240.0,245.0,245.0,,,,,-251,245.0,B,Single-ply,Open
 2,125+,M,Jürgen Lochner,,138.0,AC Kaufbeuren,,,,,210.0,220.0,230.0,230.0,,,,,,230.0,B,Single-ply,Open
 3,125+,M,Georg Bader,,134.5,KSC Frauenau,,,,,-200.0,210.0,-220.0,210.0,,,,,,210.0,B,Single-ply,Open
 1,52,F,Doris Illeditsch-Wanner,,49.9,TSV Bad Wörishofen,,,,,80.0,85.0,90.0,90.0,,,,,,90.0,B,Single-ply,Open
