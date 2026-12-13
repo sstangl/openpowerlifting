@@ -4,6 +4,7 @@
 [divisions]
     open = {name = "Open", min=14, max=999}
     soi = {name = "SOI", min=14, max=999}
+    paralympics = {name = "Paralympics", min=14, max=999}
     junior2 = {name = "Junior II", min=12, max=17.5}
     junior1 = {name = "Junior I", min=18.5, max=22.5}
     master1 = {name = "Master I", min=39.5, max=48.5}
@@ -54,5 +55,13 @@
     date_range = ["0000-01-01","2010-12-31"]
     sex = "F"
 
+# The 2023 official female SOI table explicitly awards a 59 kg category.
+[weightclasses.soi_2023_F]
+    classes = ["59"]
+    date_range = ["2023-12-01","2023-12-03"]
+    sex = "F"
+    divisions = ["SOI"]
+
 [exemptions]
+    2302 = ["ExemptDivision"] # Published Open/Junior II entries for David Fasie, born 2012-01-15.
     1603 = ["ExemptDivision"] #~10 year old in Junior II
