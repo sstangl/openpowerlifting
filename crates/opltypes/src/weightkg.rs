@@ -50,7 +50,7 @@ const KG_FACTOR: i32 = 20; // i32 since conversion math should be in i32-space.
 ///
 /// ## Implementation
 ///
-/// `WeightLbs` values are stored as `i32 * 100`, allowing two exact decimal places.
+/// `WeightLbs` values are stored as `i32 * 10`, allowing one decimal place.
 #[derive(Copy, Clone, Debug, Default, PartialEq, PartialOrd, Ord, Eq)]
 pub struct WeightLbs(i32);
 const LBS_FACTOR: i32 = 10;

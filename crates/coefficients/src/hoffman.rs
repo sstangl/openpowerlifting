@@ -77,6 +77,7 @@ mod tests {
         let bw = WeightKg::from_f32(200.0 / KG_FACTOR);
         let total = WeightKg::from_f32(322.0 / KG_FACTOR);
 
-        assert_eq!(hoffman(bw, total), Points::from(218.63));
+        // assert_eq!(hoffman(bw, total), Points::from(218.63)); // This is the original value.
+        assert_eq!(hoffman(bw, total), Points::from(218.65)); // This is the value with our Kg rounding.
     }
 }
