@@ -15,12 +15,26 @@ use crate::WeightUnits;
 
 /// Represents numbers describing absolute weights in kilograms.
 ///
+/// ## Range
+///
+/// The representable range of weights is from `-1638.40`kg to `1638.35`kg,
+/// with values rounded to the nearest `0.05`kg.
+///
+/// ## Implementation
+///
 /// The database only tracks weights to two decimal places.
-/// Instead of storing as `f32`, we can store as `i32 * 100`,
+/// Instead of storing as `f32`, we can store as `i16 * 20`,
 /// allowing the use of normal registers for what are effectively
 /// floating-point operations, and removing all `dtoa()` calls.
+///
+/// `WeightKg` is the native database storage type, so a smaller representation
+/// is used in order to decrease memory requirements.
+///
+/// The extra rounding is useful for more accurate lbs -> kg -> lbs conversions.
+///
 #[derive(Copy, Clone, Debug, Default, PartialEq, PartialOrd, Ord, Eq)]
-pub struct WeightKg(i32);
+pub struct WeightKg(i16);
+const KG_FACTOR: i32 = 20; // i32 since conversion math should be in i32-space.
 
 /// Represents numbers describing absolute weights in pounds.
 ///
@@ -28,8 +42,18 @@ pub struct WeightKg(i32);
 /// In general, weight values should be held in kilograms.
 ///
 /// Conversion between kilograms and pounds is lossy due to rounding.
+///
+/// ## Range
+///
+/// The representable range of weights is from `-3276.8`lbs to `3276.7`lbs,
+/// with values rounded to the nearest `0.1`lbs.
+///
+/// ## Implementation
+///
+/// `WeightLbs` values are stored as `i32 * 100`, allowing two exact decimal places.
 #[derive(Copy, Clone, Debug, Default, PartialEq, PartialOrd, Ord, Eq)]
 pub struct WeightLbs(i32);
+const LBS_FACTOR: i32 = 10;
 
 /// Represents unit-less numbers describing absolute weights (either Kg or Lbs).
 ///
@@ -38,6 +62,10 @@ pub struct WeightLbs(i32);
 ///
 /// Because the type of the weight is forgotten, these weights
 /// are incomparable with each other.
+///
+/// ## Implementation
+///
+/// `WeightAny` values are stored as `i32 * 10`, allowing one decimal place.
 #[derive(Copy, Clone, Debug)]
 pub struct WeightAny(i32);
 
@@ -55,8 +83,8 @@ impl Serialize for WeightKg {
         // 3 characters for the '.' plus 2 fractional digits.
         let mut buf = ArrayString::<13>::new();
 
-        let integer = self.0 / 100;
-        let fraction = self.0.abs() % 100;
+        let integer = self.0 / (KG_FACTOR as i16);
+        let fraction = self.0.abs() % (KG_FACTOR as i16) * 5;
 
         write!(buf, "{integer}").expect("ArrayString overflow");
         if fraction != 0 {
@@ -95,36 +123,40 @@ impl Serialize for WeightAny {
 impl From<WeightKg> for f32 {
     #[inline]
     fn from(w: WeightKg) -> f32 {
-        (w.0 as f32) / 100.0
+        (w.0 as f32) / (KG_FACTOR as f32)
     }
 }
 impl From<WeightKg> for f64 {
     #[inline]
     fn from(w: WeightKg) -> f64 {
-        f64::from(w.0) / 100.0
+        f64::from(w.0) / f64::from(KG_FACTOR)
     }
 }
 impl From<WeightLbs> for f32 {
     #[inline]
     fn from(w: WeightLbs) -> f32 {
-        (w.0 as f32) / 100.0
+        (w.0 as f32) / (LBS_FACTOR as f32)
     }
 }
 impl From<WeightLbs> for f64 {
     #[inline]
     fn from(w: WeightLbs) -> f64 {
-        f64::from(w.0) / 100.0
+        f64::from(w.0) / f64::from(LBS_FACTOR)
     }
 }
 
 // Conversions between different representations.
 impl From<WeightKg> for WeightLbs {
     fn from(value: WeightKg) -> WeightLbs {
-        let f = (value.0.abs() as f32) * 2.2046225; // Max precision for f32.
+        // Convert the internal representation from kg-space to lbs-space.
+        let v: i32 = i32::from(value.0.abs()) * LBS_FACTOR / KG_FACTOR;
 
-        // Round to the hundredth place.
+        // Convert that value to pounds.
+        let f = (v as f32) * 2.2046225; // Max precision for f32.
+
+        // Round to the tenth place.
         // Half-way cases are rounded away from zero.
-        let mut rounded = f.round() as i32;
+        let mut rounded = f.trunc() as i32;
 
         // Pounds values tend to be reported only to the nearest tenth.
         // If the fractional part is close to another tenth, add a correction.
@@ -141,8 +173,11 @@ impl From<WeightKg> for WeightLbs {
 }
 impl From<WeightLbs> for WeightKg {
     fn from(value: WeightLbs) -> Self {
-        let f = (value.0.abs() as f32) / 2.2046225; // Max precision for f32.
-        let rounded = f.round() as i32; // TODO: Is this rounding mode OK? Test round-trip?
+        // Convert the internal representation from lbs-space to kg-space.
+        let v: i32 = value.0.abs() * KG_FACTOR / LBS_FACTOR;
+
+        let f = (v as f32) / 2.2046225; // Max precision for f32.
+        let rounded = f.round() as i16; // TODO: Is this rounding mode OK? Test round-trip?
 
         if value.0.is_positive() {
             WeightKg(rounded)
@@ -154,7 +189,7 @@ impl From<WeightLbs> for WeightKg {
 impl From<WeightKg> for WeightAny {
     #[inline]
     fn from(value: WeightKg) -> WeightAny {
-        WeightAny(value.0)
+        WeightAny(i32::from(value.0) * LBS_FACTOR / KG_FACTOR)
     }
 }
 impl From<WeightLbs> for WeightAny {
@@ -166,17 +201,18 @@ impl From<WeightLbs> for WeightAny {
 
 impl WeightKg {
     /// The highest representable value a `WeightKg` can have.
-    pub const MAX: WeightKg = WeightKg(i32::MAX);
+    pub const MAX: WeightKg = WeightKg(i16::MAX);
 
+    /// Returns a `WeightKg` from an integer, such that `from_i32(10)` is `10kg`.
     #[inline]
     pub const fn from_i32(i: i32) -> WeightKg {
-        WeightKg(i.saturating_mul(100))
+        WeightKg(i.saturating_mul(KG_FACTOR) as i16)
     }
 
     #[inline]
     pub const fn from_f32(f: f32) -> WeightKg {
         if f.is_finite() {
-            WeightKg((f * 100.0).round() as i32)
+            WeightKg((f * (KG_FACTOR as f32)).round() as i16)
         } else {
             WeightKg(0)
         }
@@ -185,7 +221,7 @@ impl WeightKg {
     #[inline]
     pub const fn from_f64(f: f64) -> WeightKg {
         if f.is_finite() {
-            WeightKg((f * 100.0).round() as i32)
+            WeightKg((f * (KG_FACTOR as f64)).round() as i16)
         } else {
             WeightKg(0)
         }
@@ -231,9 +267,28 @@ impl WeightKg {
 }
 
 impl WeightLbs {
+    /// Returns a `WeightLbs` from an integer, such that `from_i32(10)` is `10lbs`.
     #[inline]
     pub const fn from_i32(i: i32) -> WeightLbs {
-        WeightLbs(i.saturating_mul(100))
+        WeightLbs(i.saturating_mul(LBS_FACTOR))
+    }
+
+    #[inline]
+    pub const fn from_f32(f: f32) -> WeightLbs {
+        if f.is_finite() {
+            WeightLbs((f * (LBS_FACTOR as f32)).round() as i32)
+        } else {
+            WeightLbs(0)
+        }
+    }
+
+    #[inline]
+    pub const fn from_f64(f: f64) -> WeightLbs {
+        if f.is_finite() {
+            WeightLbs((f * (LBS_FACTOR as f64)).round() as i32)
+        } else {
+            WeightLbs(0)
+        }
     }
 
     /// Returns the weight in kilograms.
@@ -250,7 +305,7 @@ impl WeightLbs {
 
     /// Report as the "common name" of the weight class.
     pub fn as_class(self) -> WeightAny {
-        let truncated: i32 = (self.0 / 100) * 100;
+        let truncated: i32 = (self.0 / LBS_FACTOR) * LBS_FACTOR;
         match truncated {
             182_00 => WeightAny(183_00),
             _ => WeightAny(truncated),
@@ -260,12 +315,12 @@ impl WeightLbs {
 
 impl fmt::Display for WeightKg {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        WeightAny(self.0).fmt(f)
+        WeightAny::from(*self).fmt(f)
     }
 }
 impl fmt::Display for WeightLbs {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        WeightAny(self.0).fmt(f)
+        WeightAny::from(*self).fmt(f)
     }
 }
 
@@ -331,8 +386,8 @@ impl WeightAny {
         } else {
             // Displaying a weight only shows a single decimal place.
             // Truncate the last number.
-            let integer = self.0 / 100;
-            let decimal = (self.0.abs() % 100) / 10;
+            let integer = self.0 / LBS_FACTOR;
+            let decimal = self.0.abs() % LBS_FACTOR;
 
             // If the decimal can be avoided, don't write it.
             if decimal != 0 {
@@ -357,8 +412,8 @@ impl fmt::Display for WeightAny {
         } else {
             // Displaying a weight only shows a single decimal place.
             // Truncate the last number.
-            let integer = self.0 / 100;
-            let decimal = (self.0.abs() % 100) / 10;
+            let integer = self.0 / LBS_FACTOR;
+            let decimal = self.0.abs() % LBS_FACTOR;
 
             // If the decimal can be avoided, don't write it.
             if decimal != 0 {
@@ -380,11 +435,11 @@ impl FromStr for WeightKg {
 
         // Fast path for integers.
         let Some((int_str, fractional_str)) = s.split_once('.') else {
-            return Ok(WeightKg((s.parse::<i16>()? as i32).wrapping_mul(100)));
+            return Ok(WeightKg(s.parse::<i16>()?.wrapping_mul(KG_FACTOR as i16)));
         };
 
-        let int_parse: i32 = match int_str.parse::<i16>() {
-            Ok(int) => int as i32,
+        let int_parse: i16 = match int_str.parse::<i16>() {
+            Ok(int) => int,
             Err(err) => {
                 // Unlikely.
                 if int_str.is_empty() {
@@ -394,14 +449,14 @@ impl FromStr for WeightKg {
                 }
             }
         };
-        let sign_mask = int_parse >> 31; // 0xFFFF_FFFF if neg, 0x0000_0000 if pos.
+        let sign_mask = int_parse >> 15; // 0xFFFF if neg, 0x0000 if pos.
 
         // Secondary fast-path for ".5" fractional values, which are very common.
         if fractional_str == "5" {
             return Ok(WeightKg(
                 int_parse
-                    .wrapping_mul(100)
-                    .wrapping_add((50 ^ sign_mask).wrapping_sub(sign_mask)), // Match sign of int_parse.
+                    .wrapping_mul(KG_FACTOR as i16)
+                    .wrapping_add((10 ^ sign_mask).wrapping_sub(sign_mask)), // Match sign of int_parse.
             ));
         }
 
@@ -410,25 +465,34 @@ impl FromStr for WeightKg {
 
         let fractional_rounded: u32 = match fractional_str.len() {
             // Zero is unreachable.
-            1 => (fractional_parse as u32).wrapping_mul(10),
-            2 => fractional_parse as u32,
+            1 => (fractional_parse as u32).wrapping_mul((KG_FACTOR as u32) / 10),
+            2 => (fractional_parse as u32).div_ceil(5) * 5 * (KG_FACTOR as u32) / 100, // Round up to nearest 0.05.
             _ => {
+                // Convert to 2 decimal places.
                 let power_of_ten = fractional_str.len() - 2;
                 let divisor = 10_u64.pow(power_of_ten as u32);
-                ((fractional_parse + (divisor / 2)) / divisor) as u32
+
+                let two_places = fractional_parse / divisor;
+                (two_places as u32).div_ceil(5) * 5 * (KG_FACTOR as u32) / 100 // Round up to nearest 0.05.
             }
         };
 
-        Ok(WeightKg(int_parse.wrapping_mul(100).wrapping_add(
-            ((fractional_rounded as i32) ^ sign_mask).wrapping_sub(sign_mask), // Match sign of int_parse.
-        )))
+        Ok(WeightKg(
+            int_parse.wrapping_mul(KG_FACTOR as i16).wrapping_add(
+                ((fractional_rounded as i16) ^ sign_mask).wrapping_sub(sign_mask), // Match sign of int_parse.
+            ),
+        ))
     }
 }
 impl FromStr for WeightLbs {
-    type Err = num::ParseIntError;
+    type Err = num::ParseFloatError;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        WeightKg::from_str(s).map(|kg| WeightLbs(kg.0)) // Cast to pounds without conversion.
+        if s.is_empty() {
+            Ok(WeightLbs(0))
+        } else {
+            Ok(WeightLbs((s.parse::<f32>()? * (LBS_FACTOR as f32)) as i32))
+        }
     }
 }
 
@@ -464,11 +528,35 @@ impl<'de> Deserialize<'de> for WeightKg {
     }
 }
 
+struct WeightLbsVisitor;
+
+impl Visitor<'_> for WeightLbsVisitor {
+    type Value = WeightLbs;
+    fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+        formatter.write_str("a number or numeric string")
+    }
+    fn visit_i64<E: de::Error>(self, i: i64) -> Result<WeightLbs, E> {
+        let v = i32::try_from(i).map_err(E::custom)?;
+        Ok(WeightLbs::from_i32(v))
+    }
+    fn visit_u64<E: de::Error>(self, u: u64) -> Result<WeightLbs, E> {
+        let v = i32::try_from(u).map_err(E::custom)?;
+        Ok(WeightLbs::from_i32(v))
+    }
+    fn visit_f64<E: de::Error>(self, v: f64) -> Result<WeightLbs, E> {
+        Ok(WeightLbs::from_f64(v))
+    }
+    fn visit_borrowed_str<E: de::Error>(self, v: &str) -> Result<WeightLbs, E> {
+        WeightLbs::from_str(v).map_err(E::custom)
+    }
+    fn visit_str<E: de::Error>(self, v: &str) -> Result<WeightLbs, E> {
+        self.visit_borrowed_str(v)
+    }
+}
+
 impl<'de> Deserialize<'de> for WeightLbs {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<WeightLbs, D::Error> {
-        deserializer
-            .deserialize_any(WeightKgVisitor)
-            .map(|kg| WeightLbs(kg.0)) // Reinterpret the value as pounds without conversion.
+        deserializer.deserialize_any(WeightLbsVisitor)
     }
 }
 
@@ -476,30 +564,28 @@ impl<'de> Deserialize<'de> for WeightLbs {
 mod tests {
     use super::*;
 
+    /// Helper function for parsing a weight in kilograms.
+    #[track_caller]
+    fn kg(s: &str) -> WeightKg {
+        s.parse::<WeightKg>().unwrap()
+    }
+
     #[test]
     fn basic() {
-        let w = "".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 0);
-
-        let w = "789".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 78900);
-
-        let w = "123.45".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 12345);
-
-        let w = "-123.45".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, -12345);
+        assert_eq!(f32::from(kg("")), 0.0);
+        assert_eq!(f32::from(kg("789")), 789.0);
+        assert_eq!(f32::from(kg("123.4")), 123.4);
+        assert_eq!(f32::from(kg("123.45")), 123.45);
+        assert_eq!(f32::from(kg("-123.45")), -123.45);
+        assert_eq!(f32::from(kg("123.450000")), 123.45);
+        assert_eq!(f32::from(kg("952.5")), 952.5);
     }
 
     /// Test some special f32 values.
     #[test]
     fn f32_edgecases() {
-        let w = "-0".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 0);
-
-        // This should be accepted: it may be generated in JSON output.
-        let w = ".42".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 42);
+        assert_eq!(kg("-0").0, 0);
+        assert_eq!(f32::from(kg(".40")), 0.40); // May be generated in JSON output.
 
         // This should be rejected: there's never a need to generate it.
         let res = "0.".parse::<WeightKg>();
@@ -512,22 +598,23 @@ mod tests {
 
     #[test]
     fn rounding() {
-        // If extra decimal numbers are reported, round appropriately.
-        let w = "123.456".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 12346);
-        let w = "123.451".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 12345);
-        let w = "-123.456".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, -12346);
-        let w = "-123.451".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, -12345);
+        // Weights are rounded to the nearest 0.05.
+        assert_eq!(f32::from(kg("123.456")), 123.45);
+        assert_eq!(f32::from(kg("123.451")), 123.45);
+
+        assert_eq!(f32::from(kg("-123.456")), -123.45);
+        assert_eq!(f32::from(kg("-123.451")), -123.45);
+
+        assert_eq!(f32::from(kg("234.59")), 234.60);
+        assert_eq!(f32::from(kg("-234.59")), -234.60);
 
         // Long values. These show up in actual data.
-        let w = "914.918379".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 91492);
+        assert_eq!(f32::from(kg("914.918379")), 914.95);
+        assert_eq!(f32::from(kg("247.210378299918")), 247.25);
 
-        let w = "247.210378299918".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 24721);
+        // Values reported in meet-data are sometimes subtly unequal.
+        // This case is from apf/1315, where the Best3BenchKg and Bench3Kg are only equal with rounding.
+        assert_eq!(f32::from(kg("72.576")), 72.60); // Recorded as "72.58", which rounds up.
     }
 
     /// Some results that are initially reported in LBS wind
@@ -535,31 +622,43 @@ mod tests {
     #[test]
     fn as_lbs_rounding() {
         // 1709.99 lbs (reported by federation as 1710).
-        let w = "775.64".parse::<WeightKg>().unwrap();
-        assert_eq!(w.as_lbs().0, 1710_00);
+        let lbs = "1710.0".parse::<WeightLbs>().unwrap();
+        assert_eq!(f32::from(lbs), 1710.0);
+        assert_eq!(f32::from(WeightLbs::from(WeightKg::from(lbs))), 1710.0);
 
-        // 1710.02 lbs should be unchanged, since that's over 1710.
-        // If it really was 1710, it would have been "775.64".
-        let w = "775.65".parse::<WeightKg>().unwrap();
-        assert_eq!(w.as_lbs().0, 1710_02);
+        // 1710.02 lbs should round down.
+        let lbs = "1710.02".parse::<WeightLbs>().unwrap();
+        assert_eq!(f32::from(lbs), 1710.0);
+
+        // James Strickland's 2100 total from Boss of Bosses V.
+        // We used to report this as 2099.98, but it's better to report as 2100.
+        let kg = "952.5".parse::<WeightKg>().unwrap();
+        assert_eq!(f32::from(kg), 952.5);
+        assert_eq!(f32::from(WeightLbs::from(kg)), 2100.0);
 
         // 434.99 lbs (reported by federation as 435).
-        let w = "197.31".parse::<WeightKg>().unwrap();
-        assert_eq!(w.as_lbs().0, 435_00);
+        let lbs = "435".parse::<WeightLbs>().unwrap();
+        assert_eq!(f32::from(lbs), 435.0);
+        assert_eq!(f32::from(WeightLbs::from(WeightKg::from(lbs))), 435.0);
 
-        // 240.4 lbs should be unchanged.
-        let w = "109.04".parse::<WeightKg>().unwrap();
-        assert_eq!(w.as_lbs().0, 240_40);
+        // 240.4 lbs changes a bit because of rounding when round-tripped through Kg.
+        let lbs = "240.4".parse::<WeightLbs>().unwrap();
+        assert_eq!(f32::from(lbs), 240.4);
+        assert_eq!(f32::from(WeightLbs::from(WeightKg::from(lbs))), 240.3);
 
         // 317.5 should be just under 700lbs.
-        let w = "317.5".parse::<WeightKg>().unwrap();
-        assert_eq!(w.as_lbs().0, 699_97);
+        let kg = "317.5".parse::<WeightKg>().unwrap();
+        assert_eq!(f32::from(kg.as_lbs()), 700.0);
+
+        // The 82.5kg case lies on a rounding boundary, 181.88lbs.
+        let kg = "82.5".parse::<WeightKg>().unwrap();
+        assert_eq!(f32::from(kg.as_lbs()), 181.8);
 
         // Failed lifts should round the same as successful lifts.
         let w = "340.19".parse::<WeightKg>().unwrap();
-        assert_eq!(w.as_lbs().0, 750_00);
+        assert_eq!(f32::from(w.as_lbs()), 750.0);
         let w = "-340.19".parse::<WeightKg>().unwrap();
-        assert_eq!(w.as_lbs().0, -750_00);
+        assert_eq!(f32::from(w.as_lbs()), -750.0);
     }
 
     #[test]
@@ -579,49 +678,38 @@ mod tests {
 
     #[test]
     fn display() {
-        let w = "123.456".parse::<WeightKg>().unwrap();
-        assert_eq!(format!("{w}"), "123.4");
-
-        let w = "100.456".parse::<WeightKg>().unwrap();
-        assert_eq!(format!("{w}"), "100.4");
-
-        let w = "100.056".parse::<WeightKg>().unwrap();
-        assert_eq!(format!("{w}"), "100");
-
-        let w = "-123.456".parse::<WeightKg>().unwrap();
-        assert_eq!(format!("{w}"), "-123.4");
-
-        let w = "-123.000".parse::<WeightKg>().unwrap();
-        assert_eq!(format!("{w}"), "-123");
-
-        let w = "-0.000".parse::<WeightKg>().unwrap();
-        assert_eq!(format!("{w}"), "");
+        assert_eq!(kg("123.456").to_string(), "123.4");
+        assert_eq!(kg("100.456").to_string(), "100.4");
+        assert_eq!(kg("100.056").to_string(), "100");
+        assert_eq!(kg("-123.456").to_string(), "-123.4");
+        assert_eq!(kg("-123.000").to_string(), "-123");
+        assert_eq!(kg("-0.000").to_string(), "");
     }
 
     /// Ensures that WeightKg serialization matches the original to 2 decimal places.
     #[test]
     fn serialize() {
         let w = "0.00".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 0_00);
+        assert_eq!(f32::from(w), 0.0);
         assert_eq!(json!(w), "");
 
-        let w = "109.04".parse::<WeightKg>().unwrap(); // Issue 2941.
-        assert_eq!(w.0, 109_04);
-        assert_eq!(json!(w), "109.04");
+        let w = "109.05".parse::<WeightKg>().unwrap(); // Issue 2941.
+        assert_eq!(f32::from(w), 109.05);
+        assert_eq!(json!(w), "109.05");
 
         let w = "109.40".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 109_40);
+        assert_eq!(f32::from(w), 109.40);
         assert_eq!(json!(w), "109.4");
 
         let w = "200.00".parse::<WeightKg>().unwrap();
-        assert_eq!(w.0, 200_00);
+        assert_eq!(f32::from(w), 200.00);
         assert_eq!(json!(w), "200");
     }
 
     #[test]
     fn ordering() {
-        let w1 = "100".parse::<WeightKg>().unwrap();
-        let w2 = "200".parse::<WeightKg>().unwrap();
-        assert!(w1 < w2);
+        assert!(kg("-100") < kg("0"));
+        assert!(kg("0") < kg("100"));
+        assert!(kg("100") < kg("200"));
     }
 }

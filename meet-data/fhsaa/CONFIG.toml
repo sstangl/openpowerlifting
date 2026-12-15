@@ -1,5 +1,6 @@
 [options]
     require_manual_disambiguation = true
+    native_units = "lbs"
 
 [divisions]
     class1a = {name ="Class 1A",min=13,max=19}
@@ -17,4 +18,3 @@
     sex = "M"
 
 [exemptions]
- 

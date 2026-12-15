@@ -2,6 +2,7 @@
 
 [options]
     valid_federations = ["THSPA"]
+    native_units = "lbs"
 
 [divisions]
     # The main division used for almost everything.

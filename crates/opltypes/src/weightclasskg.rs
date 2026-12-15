@@ -108,6 +108,14 @@ impl WeightClassKg {
         }
     }
 
+    pub fn distance_to_class_limit(self, bw: WeightKg) -> WeightKg {
+        match self {
+            WeightClassKg::UnderOrEqual(weight_kg) => (bw - weight_kg).abs(),
+            WeightClassKg::Over(weight_kg) => (weight_kg - bw).abs(),
+            WeightClassKg::None => WeightKg::from_i32(0),
+        }
+    }
+
     /// Whether this represents a Super HeavyWeight class.
     #[inline]
     pub fn is_shw(self) -> bool {
@@ -248,7 +256,7 @@ impl FromStr for WeightClassKg {
 }
 
 impl FromStr for WeightClassLbs {
-    type Err = num::ParseIntError;
+    type Err = num::ParseFloatError;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         if s.is_empty() {
@@ -299,6 +307,7 @@ mod tests {
         assert_eq!(format!("{w}"), "");
     }
 
+    #[track_caller]
     fn assert_kg_to_lbs(kg: &str, lbs: &str) {
         let w = kg.parse::<WeightClassKg>().unwrap();
         assert_eq!(format!("{}", w.as_lbs()), lbs);

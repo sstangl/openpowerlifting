@@ -3,6 +3,7 @@
 [options]
     valid_federations = ["SPF"]
     require_manual_disambiguation = true
+    native_units = "lbs"
 
 [rulesets.default]
     ruleset = ["CombineRawAndWraps"]
@@ -78,5 +79,4 @@
     2522 = ["ExemptWeightClassConsistency"] 
     2616 = ["ExemptWeightClassConsistency"] # I can't get the 118 weightclass to pass
     2617 = ["ExemptWeightClassConsistency"] # I can't get the 118 weightclass to pass
-	2619 = ["ExemptWeightClassConsistency"] # I can't get the 118 weightclass to pass
-		
+    2619 = ["ExemptWeightClassConsistency"] # I can't get the 118 weightclass to pass

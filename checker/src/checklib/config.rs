@@ -41,6 +41,12 @@ pub struct OptionConfig {
     /// If set to true, pending disambiguations governed by this configuration
     /// become errors.
     pub require_manual_disambiguation: bool,
+
+    /// The units native to the federation, either "kg" or "lbs", defaulting to "kg".
+    ///
+    /// This is used to report certain federations that use pounds, in order to enable
+    /// greater leniency when comparing values, due to rounding when converting to kg.
+    pub native_units: WeightUnits,
 }
 
 #[derive(Debug)]
@@ -206,10 +212,23 @@ fn parse_options(value: &Value, report: &mut Report) -> Option<OptionConfig> {
         None => false,
     };
 
+    let native_units: WeightUnits = if let Some(v) = table.get("native_units") {
+        match v.as_str().and_then(|s| s.parse::<WeightUnits>().ok()) {
+            Some(units) => units,
+            None => {
+                report.error("Value 'native_units' must be either 'kg' or 'lbs'");
+                WeightUnits::default()
+            }
+        }
+    } else {
+        WeightUnits::default()
+    };
+
     Some(OptionConfig {
         valid_federations,
         valid_since,
         require_manual_disambiguation,
+        native_units,
     })
 }
 

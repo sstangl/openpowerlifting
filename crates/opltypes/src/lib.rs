@@ -83,9 +83,10 @@ mod writing_system;
 pub use self::writing_system::{WritingSystem, infer_writing_system, writing_system};
 
 /// Units of weight.
-#[derive(Copy, Clone, Debug, EnumString, Serialize, Deserialize)]
+#[derive(Copy, Clone, Debug, Default, Eq, PartialEq, EnumString, Serialize, Deserialize)]
 pub enum WeightUnits {
     /// Kilograms.
+    #[default]
     #[serde(rename = "kg")]
     #[strum(serialize = "kg")]
     Kg,

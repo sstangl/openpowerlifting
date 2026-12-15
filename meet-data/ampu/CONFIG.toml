@@ -3,6 +3,7 @@
 [options]
     valid_federations = ["AmPU"]
     require_manual_disambiguation = true
+    native_units = "lbs"
 
 [rulesets.default]
     ruleset = ["CombineRawAndWraps"]

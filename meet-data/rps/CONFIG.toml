@@ -2,6 +2,7 @@
 
 [options]
     require_manual_disambiguation = false
+    native_units = "lbs"
 
 # Divisions are specified here: https://www.revolutionpowerlifting.com/rules/?page_id=10
 [divisions]

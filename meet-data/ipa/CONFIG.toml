@@ -2,6 +2,7 @@
 [options]
     valid_federations = ["IPA"]
     require_manual_disambiguation = false
+    native_units = "lbs"
 
 [divisions]
     # Note that the Open division is disallowed for lifters under age 20,
