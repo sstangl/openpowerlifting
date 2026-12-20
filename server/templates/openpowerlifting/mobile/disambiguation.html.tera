@@ -11,7 +11,7 @@
     {% for variant in variants %}
       <h2><a href="{{urlprefix | safe}}u/{{variant.lifter.username}}"><span class="{{variant.lifter.color}}">{{variant.localized_name}}</span> ({{variant.lifter_sex}}){% if variant.lifter.instagram %}<a href="https://instagram.com/{{variant.lifter.instagram}}/" class="instagram" rel="noopener" target="_blank"><i class="iglogo"></i></a>{% endif %}</a></h2>
 
-      <table>
+      <table id="lifterCompetitionTable">
         <thead><tr>
           <th>{{strings.columns.place}}</th>
           <th>{{strings.columns.federation}}</th>
@@ -31,12 +31,12 @@
         </tr></thead>
         <tbody>
         {% for this in variant.meet_results %}
-          <tr>
+          <tr{% if this.sanctioned == false %} class="unsanctioned"{% endif %}>
             <td>{{this.place}}</td>
             <td>{{this.federation}}</td>
-            <td>{{this.date}}</td>
+            <td class="meet-list-date">{{this.date}}</td>
             <td>{{this.country}}{% if this.state %}-{{this.state}}{% endif %}</td>
-            <td><a href="{{urlprefix | safe}}m/{{this.meet_path | safe}}">{{this.meet_name}}</a></td>
+            <td class="meet-list-name"><a href="{{urlprefix | safe}}m/{{this.meet_path | safe}}">{{this.meet_name}}</a></td>
             <td>{{this.division}}</td>
             <td>{{this.age}}</td>
             <td>{{this.equipment}}</td>
