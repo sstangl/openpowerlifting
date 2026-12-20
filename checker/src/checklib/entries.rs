@@ -438,26 +438,23 @@ fn check_column_name(name: &str, line: u64, report: &mut Report) -> CompactStrin
 
     // Lifters with the same name are disambiguated by tagging them
     // with an integer preceded by the '#' character.
-    if let Some(i) = s.find('#') {
-        // The '#' must be preceded by a space.
-        if i > 0 && s.get(i - 1..i) != Some(" ") {
+    if let Some((before, variant)) = s.split_once('#') {
+        if !before.ends_with(' ') {
             report.error_on(line, format!("Name '{s}' must have a space before '#'"));
         }
 
-        // Everything after the '#' must be an integer.
-        if let Some(number) = s.get(i + 1..) {
-            for c in number.chars() {
-                if !c.is_ascii_digit() {
-                    report.error_on(line, format!("Name '{s}' can only have numbers after '#'"));
-                    break;
-                }
-            }
-        } else {
-            report.error_on(line, format!("Name '{s}' must have a number after '#'"));
+        match variant.parse::<u32>().ok() {
+            Some(0) => report.error_on(line, format!("Name '{s}' must have variant of at least 1")),
+            Some(n) if variant.starts_with('0') => report.error_on(
+                line,
+                format!("Name '{s}' must use variant '#{n}', not '#{variant}'"),
+            ),
+            Some(_) => (),
+            None => report.error_on(line, format!("Name '{s}' must have a number after '#'")),
         }
 
         // For the purposes of the checks below, ignore the disambiguation.
-        s = name.get(..i).unwrap().trim_end();
+        s = before.trim_end();
     }
 
     // Standardize on suffices without periods. Also just in general.
