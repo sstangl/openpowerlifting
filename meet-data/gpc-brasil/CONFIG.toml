@@ -10,6 +10,7 @@
 [divisions]
     mo = {name ="MO", min=0, max=999, sex="M", equipment = ["Raw","Wraps"]}
     fo = {name ="FO", min=0, max=999, sex="F", equipment = ["Raw","Wraps"]}
+    fy = {name ="FY", min=0, max=12, sex="F", equipment = ["Raw","Wraps"]}
     my = {name ="MY", min=0, max=12, sex="M", equipment = ["Raw","Wraps"]}
     mt1315 = {name ="MT 13-15", min=13, max=15, sex="M", equipment = ["Raw","Wraps"]}
     ft1315 = {name ="FT 13-15", min=13, max=15, sex="F", equipment = ["Raw","Wraps"]}
