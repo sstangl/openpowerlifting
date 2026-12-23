@@ -22,6 +22,12 @@ pub struct Context<'a> {
     pub units: WeightUnits,
     pub points_column_title: &'a str,
 
+    /// The number of unique meets entered by the lifter.
+    ///
+    /// If a lifter entered multiple divisions in a single meet, that meet is only counted once,
+    /// so this value may differ from the length of `meet_results`.
+    pub num_meets: usize,
+
     pub bests: Vec<PersonalBestsRow<'a>>,
     pub meet_results: Vec<MeetResultsRow<'a>>,
 }
@@ -448,11 +454,20 @@ impl<'a> Context<'a> {
         let has_attempts = entries.iter().any(|&e| e.has_attempts());
 
         // Display the meet results, most recent first.
-        let meet_results = entries
+        let meet_results: Vec<MeetResultsRow<'_>> = entries
             .into_iter()
             .map(|e| MeetResultsRow::from(opldb, locale, points_system, e))
             .rev()
             .collect();
+
+        // Now that the meet results are in sorted order, walk that list to count unique meets.
+        //
+        // Date is used instead of `meet_path` because the comparison is faster and because sometimes
+        // meets are double-counted on the same day.
+        let num_meets = 1 + meet_results
+            .windows(2)
+            .filter(|win| win[0].date != win[1].date)
+            .count();
 
         Context {
             urlprefix: "/",
@@ -467,6 +482,7 @@ impl<'a> Context<'a> {
             show_sex_column: !consistent_sex,
             show_attempts: has_attempts,
             points_column_title: points_column_title(points_system, locale, points_system),
+            num_meets,
             bests,
             meet_results,
         }
