@@ -464,10 +464,11 @@ impl<'a> Context<'a> {
         //
         // Date is used instead of `meet_path` because the comparison is faster and because sometimes
         // meets are double-counted on the same day.
-        let num_meets = 1 + meet_results
-            .windows(2)
-            .filter(|win| win[0].date != win[1].date)
-            .count();
+        let num_meets = !meet_results.is_empty() as usize
+            + meet_results
+                .windows(2)
+                .filter(|win| win[0].date != win[1].date)
+                .count();
 
         Context {
             urlprefix: "/",
