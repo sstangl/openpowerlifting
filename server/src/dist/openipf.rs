@@ -302,6 +302,12 @@ pub fn lifter(
                 PointsSystem::from(default_openipf_rankings_query().order_by),
                 Some(ipf_entry_filter),
             );
+
+            // If no meets passed the filter, return a 404 as if the lifter doesn't exist.
+            if cx.meet_results.is_empty() {
+                return None;
+            }
+
             cx.urlprefix = local_prefix(&host);
 
             // Change the equipment terminology to be IPF-specific.
