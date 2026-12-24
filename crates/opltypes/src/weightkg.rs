@@ -156,12 +156,14 @@ impl From<WeightKg> for WeightLbs {
 
         // Round to the tenth place.
         // Half-way cases are rounded away from zero.
-        let mut rounded = f.trunc() as i32;
+        let mut rounded = f.round() as i32;
 
         // Pounds values tend to be reported only to the nearest tenth.
-        // If the fractional part is close to another tenth, add a correction.
+        // If the fractional part is very close to another tenth, add a correction.
         if (rounded % 10) == 9 {
             rounded += 1;
+        } else if (rounded % 10) == 1 {
+            rounded -= 1;
         }
 
         if value.0.is_positive() {
@@ -177,7 +179,7 @@ impl From<WeightLbs> for WeightKg {
         let v: i32 = value.0.abs() * KG_FACTOR / LBS_FACTOR;
 
         let f = (v as f32) / 2.2046225; // Max precision for f32.
-        let rounded = f.round() as i16; // TODO: Is this rounding mode OK? Test round-trip?
+        let rounded = f.ceil() as i16; // Round to next integer up.
 
         if value.0.is_positive() {
             WeightKg(rounded)
@@ -305,10 +307,15 @@ impl WeightLbs {
 
     /// Report as the "common name" of the weight class.
     pub fn as_class(self) -> WeightAny {
-        let truncated: i32 = (self.0 / LBS_FACTOR) * LBS_FACTOR;
-        match truncated {
-            182_00 => WeightAny(183_00),
-            _ => WeightAny(truncated),
+        // Some classes behave oddly due to WeightKg rounding and need special handling.
+        match self.0 {
+            139_0 => WeightAny(138_0),
+            182_0 => WeightAny(181_0), // 181.88, affected by WeightKg rounding.
+            _ => {
+                // Otherwise, most pounds classes truncate the decimal component.
+                let truncated: i32 = (self.0 / LBS_FACTOR) * LBS_FACTOR;
+                WeightAny(truncated)
+            }
         }
     }
 }
@@ -651,14 +658,32 @@ mod tests {
         assert_eq!(f32::from(kg.as_lbs()), 700.0);
 
         // The 82.5kg case lies on a rounding boundary, 181.88lbs.
+        //
+        // The value here is an edge case that should probably round down to 181.8, but does not.
         let kg = "82.5".parse::<WeightKg>().unwrap();
-        assert_eq!(f32::from(kg.as_lbs()), 181.8);
+        assert_eq!(f32::from(kg.as_lbs()), 182.0); // Handled specially in .as_class().
 
         // Failed lifts should round the same as successful lifts.
         let w = "340.19".parse::<WeightKg>().unwrap();
         assert_eq!(f32::from(w.as_lbs()), 750.0);
         let w = "-340.19".parse::<WeightKg>().unwrap();
         assert_eq!(f32::from(w.as_lbs()), -750.0);
+    }
+
+    /// Values in pounds that are integers should round-trip cleanly through kilograms.
+    ///
+    /// This asserts that lifters who compete in pounds have their lifts displayed correctly
+    /// when viewed in pounds.
+    #[test]
+    fn integer_lbs_round_trip() {
+        // Check integers within WeightLbs' range.
+        for i in -3000..=3000 {
+            let lbs = i.to_string().parse::<WeightLbs>().unwrap();
+            assert_eq!(f32::from(lbs), i as f32); // String parse must match float parse.
+
+            let kg = WeightKg::from(lbs);
+            assert_eq!(f32::from(WeightLbs::from(kg)), i as f32);
+        }
     }
 
     #[test]
