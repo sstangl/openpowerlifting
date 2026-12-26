@@ -5,7 +5,8 @@
 
 [divisions]
     # Current divisions.
-    open = {name="O", min=0, max=999}
+    o = {name="O", min=0, max=999}
+    open = {name="Open", min=0, max=999}
     youth7_8 = {name="7-8", min=7, max=8}
     youth9_10 = {name="9-10", min=9, max=10}
     youth11_12 = {name="11-12", min=11, max=12}
