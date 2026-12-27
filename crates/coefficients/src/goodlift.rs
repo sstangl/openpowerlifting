@@ -112,4 +112,17 @@ mod tests {
             Points::from(96.78)
         );
     }
+
+    /// Tests a calculation that gave too few points when we rounded bodyweights and totals
+    /// to the nearest 0.05kg. The EPF/IPF report bodyweights to the hundredth position.
+    #[test]
+    fn ipf_bodyweights() {
+        // Staš Oražem from epf/2608.
+        let weight = WeightKg::from_f32(73.86);
+        let total = WeightKg::from_f32(712.5);
+        assert_eq!(
+            goodlift(Sex::M, Equipment::Raw, Event::sbd(), weight, total),
+            Points::from(104.70)
+        );
+    }
 }

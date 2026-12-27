@@ -89,41 +89,41 @@ pub struct Entry {
     #[serde(rename(deserialize = "Division"))]
     pub division: Option<GlobalSymbol>,
     #[serde(rename(deserialize = "BodyweightKg"))]
-    pub bodyweightkg: WeightKg,
+    pub bodyweightkg: WeightKg, // Must be 32-bit: IPF reports BWs to hundredth position.
     #[serde(rename(deserialize = "WeightClassKg"))]
     pub weightclasskg: WeightClassKg,
     #[serde(rename(deserialize = "Squat1Kg"))]
-    pub squat1kg: WeightKg,
+    pub squat1kg: WeightKg16,
     #[serde(rename(deserialize = "Squat2Kg"))]
-    pub squat2kg: WeightKg,
+    pub squat2kg: WeightKg16,
     #[serde(rename(deserialize = "Squat3Kg"))]
-    pub squat3kg: WeightKg,
+    pub squat3kg: WeightKg16,
     #[serde(rename(deserialize = "Squat4Kg"))]
-    pub squat4kg: WeightKg,
+    pub squat4kg: WeightKg16,
     #[serde(rename(deserialize = "Best3SquatKg"))]
-    pub best3squatkg: WeightKg,
+    pub best3squatkg: WeightKg16,
     #[serde(rename(deserialize = "Bench1Kg"))]
-    pub bench1kg: WeightKg,
+    pub bench1kg: WeightKg16,
     #[serde(rename(deserialize = "Bench2Kg"))]
-    pub bench2kg: WeightKg,
+    pub bench2kg: WeightKg16,
     #[serde(rename(deserialize = "Bench3Kg"))]
-    pub bench3kg: WeightKg,
+    pub bench3kg: WeightKg16,
     #[serde(rename(deserialize = "Bench4Kg"))]
-    pub bench4kg: WeightKg,
+    pub bench4kg: WeightKg16,
     #[serde(rename(deserialize = "Best3BenchKg"))]
-    pub best3benchkg: WeightKg,
+    pub best3benchkg: WeightKg16,
     #[serde(rename(deserialize = "Deadlift1Kg"))]
-    pub deadlift1kg: WeightKg,
+    pub deadlift1kg: WeightKg16,
     #[serde(rename(deserialize = "Deadlift2Kg"))]
-    pub deadlift2kg: WeightKg,
+    pub deadlift2kg: WeightKg16,
     #[serde(rename(deserialize = "Deadlift3Kg"))]
-    pub deadlift3kg: WeightKg,
+    pub deadlift3kg: WeightKg16,
     #[serde(rename(deserialize = "Deadlift4Kg"))]
-    pub deadlift4kg: WeightKg,
+    pub deadlift4kg: WeightKg16,
     #[serde(rename(deserialize = "Best3DeadliftKg"))]
-    pub best3deadliftkg: WeightKg,
+    pub best3deadliftkg: WeightKg16,
     #[serde(rename(deserialize = "TotalKg"))]
-    pub totalkg: WeightKg,
+    pub totalkg: WeightKg, // Must be 32-bit: pounds lifters expect accurate points.
     #[serde(rename(deserialize = "Place"))]
     pub place: Place,
     #[serde(rename(deserialize = "Wilks"))]
@@ -152,19 +152,19 @@ pub struct Entry {
 impl Entry {
     /// Returns `max(best3squatkg, squat4kg)`.
     #[inline]
-    pub fn highest_squatkg(&self) -> WeightKg {
+    pub fn highest_squatkg(&self) -> WeightKg16 {
         self.best3squatkg.max(self.squat4kg)
     }
 
     /// Returns `max(best3benchkg, bench4kg)`.
     #[inline]
-    pub fn highest_benchkg(&self) -> WeightKg {
+    pub fn highest_benchkg(&self) -> WeightKg16 {
         self.best3benchkg.max(self.bench4kg)
     }
 
     /// Returns `max(best3deadliftkg, deadlift4kg)`.
     #[inline]
-    pub fn highest_deadliftkg(&self) -> WeightKg {
+    pub fn highest_deadliftkg(&self) -> WeightKg16 {
         self.best3deadliftkg.max(self.deadlift4kg)
     }
 

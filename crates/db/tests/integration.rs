@@ -22,7 +22,7 @@ fn sorts_only_include_valid_entries() {
     let rankings = algorithms::full_sorted_uniqued(&query, db);
     for idx in rankings.0.iter() {
         let entry = db.entry(*idx);
-        assert!(entry.highest_squatkg() > WeightKg::from_i32(0));
+        assert!(entry.highest_squatkg() > WeightKg16::from_i32(0));
         assert!(!entry.place.is_dq());
     }
 
@@ -32,7 +32,7 @@ fn sorts_only_include_valid_entries() {
     let rankings = algorithms::full_sorted_uniqued(&query, db);
     for idx in rankings.0.iter() {
         let entry = db.entry(*idx);
-        assert!(entry.highest_benchkg() > WeightKg::from_i32(0));
+        assert!(entry.highest_benchkg() > WeightKg16::from_i32(0));
         assert!(!entry.place.is_dq());
     }
 
@@ -42,7 +42,7 @@ fn sorts_only_include_valid_entries() {
     let rankings = algorithms::full_sorted_uniqued(&query, db);
     for idx in rankings.0.iter() {
         let entry = db.entry(*idx);
-        assert!(entry.highest_deadliftkg() > WeightKg::from_i32(0));
+        assert!(entry.highest_deadliftkg() > WeightKg16::from_i32(0));
         assert!(!entry.place.is_dq());
     }
 
@@ -81,7 +81,7 @@ fn sorts_only_include_valid_entries() {
     let rankings = algorithms::full_sorted_uniqued(&query, db);
     for idx in rankings.0.iter() {
         let entry = db.entry(*idx);
-        assert!(entry.highest_squatkg() > WeightKg::from_i32(0));
+        assert!(entry.highest_squatkg() > WeightKg16::from_i32(0));
         assert!(!entry.place.is_dq());
     }
 }

@@ -1504,26 +1504,13 @@ fn check_weightclass_consistency(
         && entry.weightclasskg != WeightClassKg::None
         && !entry.weightclasskg.matches_bodyweight(entry.bodyweightkg)
     {
-        // Ignore cases where this mismatch happens due to lbs -> kg conversion rounding.
-        let in_lbs = config.is_some_and(|c| {
-            c.options
-                .as_ref()
-                .is_some_and(|o| o.native_units == WeightUnits::Lbs)
-        });
-        if !in_lbs
-            || entry
-                .weightclasskg
-                .distance_to_class_limit(entry.bodyweightkg)
-                > WeightKg::from_f32(0.1)
-        {
-            report.error_on(
-                line,
-                format!(
-                    "BodyweightKg '{}' not in WeightClassKg '{}'",
-                    entry.bodyweightkg, entry.weightclasskg
-                ),
-            );
-        }
+        report.error_on(
+            line,
+            format!(
+                "BodyweightKg '{}' not in WeightClassKg '{}'",
+                entry.bodyweightkg, entry.weightclasskg
+            ),
+        );
     }
 
     // Configuration files covering directories with results from
@@ -1682,32 +1669,22 @@ fn check_weightclass_consistency(
             && index > 0
             && matched_group.classes[index - 1].matches_bodyweight(entry.bodyweightkg)
         {
-            let in_lbs = config
-                .options
-                .as_ref()
-                .is_some_and(|o| o.native_units == WeightUnits::Lbs);
+            // This is an error state, but we can calculate a more helpful message.
+            // Iterate over all of the classes in order and find the first one
+            // that matches.
+            let first_match = matched_group
+                .classes
+                .iter()
+                .find(|c| c.matches_bodyweight(entry.bodyweightkg))
+                .unwrap();
 
-            if !in_lbs
-                || matched_group.classes[index - 1].distance_to_class_limit(entry.bodyweightkg)
-                    > WeightKg::from_f32(0.1)
-            {
-                // This is an error state, but we can calculate a more helpful message.
-                // Iterate over all of the classes in order and find the first one
-                // that matches.
-                let first_match = matched_group
-                    .classes
-                    .iter()
-                    .find(|c| c.matches_bodyweight(entry.bodyweightkg))
-                    .unwrap();
-
-                report.error_on(
-                    line,
-                    format!(
-                        "BodyweightKg '{}' matches '{}', not '{}' in [weightclasses.{}]",
-                        entry.bodyweightkg, first_match, entry.weightclasskg, matched_group.name
-                    ),
-                );
-            }
+            report.error_on(
+                line,
+                format!(
+                    "BodyweightKg '{}' matches '{}', not '{}' in [weightclasses.{}]",
+                    entry.bodyweightkg, first_match, entry.weightclasskg, matched_group.name
+                ),
+            );
         }
     }
 }

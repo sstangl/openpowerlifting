@@ -201,19 +201,19 @@ fn calculate_bests<'db>(
     let raw_squat: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Raw)
-        .map(|e| e.highest_squatkg())
+        .map(|e| e.highest_squatkg().into())
         .max();
 
     let raw_bench: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Raw || e.equipment == Equipment::Wraps)
-        .map(|e| e.highest_benchkg())
+        .map(|e| e.highest_benchkg().into())
         .max();
 
     let raw_deadlift: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Raw || e.equipment == Equipment::Wraps)
-        .map(|e| e.highest_deadliftkg())
+        .map(|e| e.highest_deadliftkg().into())
         .max();
 
     let raw_total: Option<WeightKg> = non_dq
@@ -231,7 +231,7 @@ fn calculate_bests<'db>(
     let wraps_squat: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Wraps)
-        .map(|e| e.highest_squatkg())
+        .map(|e| e.highest_squatkg().into())
         .max();
 
     let wraps_total: Option<WeightKg> = non_dq
@@ -249,19 +249,19 @@ fn calculate_bests<'db>(
     let single_squat: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Single)
-        .map(|e| e.highest_squatkg())
+        .map(|e| e.highest_squatkg().into())
         .max();
 
     let single_bench: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Single)
-        .map(|e| e.highest_benchkg())
+        .map(|e| e.highest_benchkg().into())
         .max();
 
     let single_deadlift: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Single)
-        .map(|e| e.highest_deadliftkg())
+        .map(|e| e.highest_deadliftkg().into())
         .max();
 
     let single_total: Option<WeightKg> = non_dq
@@ -279,19 +279,19 @@ fn calculate_bests<'db>(
     let multi_squat: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Multi)
-        .map(|e| e.highest_squatkg())
+        .map(|e| e.highest_squatkg().into())
         .max();
 
     let multi_bench: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Multi)
-        .map(|e| e.highest_benchkg())
+        .map(|e| e.highest_benchkg().into())
         .max();
 
     let multi_deadlift: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Multi)
-        .map(|e| e.highest_deadliftkg())
+        .map(|e| e.highest_deadliftkg().into())
         .max();
 
     let multi_total: Option<WeightKg> = non_dq
@@ -309,19 +309,19 @@ fn calculate_bests<'db>(
     let unlimited_squat: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Unlimited)
-        .map(|e| e.highest_squatkg())
+        .map(|e| e.highest_squatkg().into())
         .max();
 
     let unlimited_bench: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Unlimited)
-        .map(|e| e.highest_benchkg())
+        .map(|e| e.highest_benchkg().into())
         .max();
 
     let unlimited_deadlift: Option<WeightKg> = non_dq
         .iter()
         .filter(|e| e.equipment == Equipment::Unlimited)
-        .map(|e| e.highest_deadliftkg())
+        .map(|e| e.highest_deadliftkg().into())
         .max();
 
     let unlimited_total: Option<WeightKg> = non_dq

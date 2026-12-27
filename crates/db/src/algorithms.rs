@@ -13,19 +13,19 @@ use crate::{Entry, Meet, OplDb};
 /// Whether an `Entry` should be part of `BySquat` rankings and records.
 #[inline]
 pub fn filter_squat(entry: &Entry) -> bool {
-    entry.highest_squatkg() > WeightKg::from_i32(0) && !entry.place.is_dq()
+    entry.highest_squatkg() > WeightKg16::from_i32(0) && !entry.place.is_dq()
 }
 
 /// Whether an `Entry` should be part of `ByBench` rankings and records.
 #[inline]
 pub fn filter_bench(entry: &Entry) -> bool {
-    entry.highest_benchkg() > WeightKg::from_i32(0) && !entry.place.is_dq()
+    entry.highest_benchkg() > WeightKg16::from_i32(0) && !entry.place.is_dq()
 }
 
 /// Whether an `Entry` should be part of `ByDeadlift` rankings and records.
 #[inline]
 pub fn filter_deadlift(entry: &Entry) -> bool {
-    entry.highest_deadliftkg() > WeightKg::from_i32(0) && !entry.place.is_dq()
+    entry.highest_deadliftkg() > WeightKg16::from_i32(0) && !entry.place.is_dq()
 }
 
 /// Whether an `Entry` should be part of `ByTotal` rankings and records.

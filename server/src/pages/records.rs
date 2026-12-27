@@ -711,21 +711,21 @@ fn prettify_records<'db>(
             class,
             opldb,
             locale,
-            |e: &Entry| e.highest_squatkg(),
+            |e: &Entry| e.highest_squatkg().into(),
         );
         fullpower_bench.append(
             &collector.fullpower_bench,
             class,
             opldb,
             locale,
-            |e: &Entry| e.highest_benchkg(),
+            |e: &Entry| e.highest_benchkg().into(),
         );
         fullpower_deadlift.append(
             &collector.fullpower_deadlift,
             class,
             opldb,
             locale,
-            |e: &Entry| e.highest_deadliftkg(),
+            |e: &Entry| e.highest_deadliftkg().into(),
         );
         fullpower_total.append(
             &collector.fullpower_total,
@@ -735,17 +735,17 @@ fn prettify_records<'db>(
             |e: &Entry| e.totalkg,
         );
         any_squat.append(&collector.any_squat, class, opldb, locale, |e: &Entry| {
-            e.highest_squatkg()
+            e.highest_squatkg().into()
         });
         any_bench.append(&collector.any_bench, class, opldb, locale, |e: &Entry| {
-            e.highest_benchkg()
+            e.highest_benchkg().into()
         });
         any_deadlift.append(
             &collector.any_deadlift,
             class,
             opldb,
             locale,
-            |e: &Entry| e.highest_deadliftkg(),
+            |e: &Entry| e.highest_deadliftkg().into(),
         );
     }
 

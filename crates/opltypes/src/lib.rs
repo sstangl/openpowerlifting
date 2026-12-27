@@ -74,7 +74,7 @@ mod username;
 pub use self::username::Username;
 
 mod weightkg;
-pub use self::weightkg::{WeightAny, WeightKg, WeightLbs};
+pub use self::weightkg::{WeightAny, WeightKg, WeightKg16, WeightLbs};
 
 mod weightclasskg;
 pub use self::weightclasskg::{WeightClassAny, WeightClassKg, WeightClassLbs};
