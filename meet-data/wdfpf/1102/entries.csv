@@ -36,7 +36,7 @@ S,3,90,Vyacheslav Kafarov,M,Turkmenistan,48,M-M2,83.6,165,-175,-175,,165,,,,,,,,
 S,1,90,Stephen Seibel,M,USA,54,M-M3,88.8,140,-155,-155,,140,,,,,,,,,,,140,Raw
 S,1,100,Kevin Hopper,M,USA,28,M-O,95.7,-230,230,-242.5,,230,,,,,,,,,,,230,Raw
 S,1,100,Armando Nunez,M,USA,16,M-T2,97.9,175,192.5,-205,,192.5,,,,,,,,,,,192.5,Raw
-S,1,100,James Bell,M,USA,55,M-M4,99.4,162.5,182.5,190,,190,,,,,,,,,,,190,Raw
+S,1,100,James Bell #4,M,USA,55,M-M4,99.4,162.5,182.5,190,,190,,,,,,,,,,,190,Raw
 S,1,100,Valerij Bystrov,M,Russia,70,M-M7,96.6,-155,165,175,,175,,,,,,,,,,,175,Raw
 S,1,100,Colton Whitecomb,M,USA,18,M-T3,94.7,-160,160,170,,170,,,,,,,,,,,170,Raw
 S,1,100,Evgeniy Tverdovskiy,M,Russia,61,M-M5,94.3,140,-155,-155,,140,,,,,,,,,,,140,Raw
@@ -61,7 +61,7 @@ S,1,90,Joeseph Coulson,M,USA,18,M-T3,85.3,205,-227.5,-227.5,,205,,,,,,,,,,,205,S
 S,1,90,Stewart Zachery,M,USA,16,M-T2,85.3,125,142.5,152.5,,152.5,,,,,,,,,,,152.5,Single-ply
 S,1,100,Derek Wallace #1,M,USA,49,M-M2,97.9,262.5,277.5,286,,286,,,,,,,,,,,286,Single-ply
 S,1,100,Dave Mansfield,M,USA,65,M-M6,96.5,235,250,260,-267.5,260,,,,,,,,,,,260,Single-ply
-S,1,100,James Bell,M,USA,55,M-M4,99.4,227.5,237.5,252.5,,252.5,,,,,,,,,,,252.5,Single-ply
+S,1,100,James Bell #4,M,USA,55,M-M4,99.4,227.5,237.5,252.5,,252.5,,,,,,,,,,,252.5,Single-ply
 S,2,100,Brian Birchmeier,M,USA,49,M-M2,98,217.5,235,-247.5,,235,,,,,,,,,,,235,Single-ply
 S,1,110,Alexey Kashirin,M,Russia,37,M-O,104.5,300,320,-331,,320,,,,,,,,,,,320,Single-ply
 S,1,110,Adrian Ninaber,M,Canada,55,M-M4,108.1,237.5,252.5,257.5,-260,257.5,,,,,,,,,,,257.5,Single-ply
@@ -210,7 +210,7 @@ B,1,90,Joeseph Coulson,M,USA,18,M-T3,85.2,,,,,,107.5,117.5,-122.5,,117.5,,,,,,11
 B,1,100,Mark LeClair,M,USA,52,M-M3,97.1,,,,,,232.5,-242.5,,,232.5,,,,,,232.5,Single-ply
 B,1,100,Rudy Smet,M,Belgium,42,M-M1,92.5,,,,,,160,170,175,,175,,,,,,175,Single-ply
 B,1,100,Austin Hickey,M,Ireland,31,M-O,99,,,,,,150,-200,-200,,150,,,,,,150,Single-ply
-B,1,100,James Bell,M,USA,55,M-M4,99.7,,,,,,125,132.5,-142.5,,132.5,,,,,,132.5,Single-ply
+B,1,100,James Bell #4,M,USA,55,M-M4,99.7,,,,,,125,132.5,-142.5,,132.5,,,,,,132.5,Single-ply
 B,DQ,100,Brian Birchmeier,M,USA,49,M-M2,99.1,,,,,,-147.5,-147.5,-147.5,,,,,,,,,Single-ply
 B,1,110,David Walker,M,USA,47,M-M2,103.5,,,,,,-250,-250,250,,250,,,,,,250,Single-ply
 B,1,110,Garreth Andreason,M,USA,41,M-M1,104.8,,,,,,205,-215,215,,215,,,,,,215,Single-ply
@@ -288,7 +288,7 @@ D,1,100,Nathan Niedzwicki,M,USA,26,M-O,100,,,,,,,,,,,247.5,-265,-265,,247.5,247.
 D,2,100,Brian Elbert,M,USA,49,M-M2,98.9,,,,,,,,,,,222.5,245,-255,,245,245,Raw
 D,1,100,John White #4,M,USA,17,M-T2,96.8,,,,,,,,,,,182.5,205,225,-232.5,225,225,Raw
 D,2,100,Austin Hickey,M,Ireland,31,M-O,100,,,,,,,,,,,220,,,,220,220,Raw
-D,1,100,James Bell,M,USA,55,M-M4,99.7,,,,,,,,,,,182.5,217.5,-227.5,,217.5,217.5,Raw
+D,1,100,James Bell #4,M,USA,55,M-M4,99.7,,,,,,,,,,,182.5,217.5,-227.5,,217.5,217.5,Raw
 D,1,100,John Michoud,M,Switzerland,42,M-M1,93.4,,,,,,,,,,,195,205,-215,,205,205,Raw
 D,3,100,Marty van Doren,M,USA,47,M-M2,98.3,,,,,,,,,,,175,197.5,205,,205,205,Raw
 D,2,100,Sean Sandoval,M,USA,16,M-T2,99.8,,,,,,,,,,,170,185,202.5,,202.5,202.5,Raw
@@ -337,7 +337,7 @@ D,1,90,Benny Verbeke,M,Belgium,45,M-M2,87.1,,,,,,,,,,,280,297.5,-305,,297.5,297.
 D,1,90,Joeseph Coulson,M,USA,18,M-T3,85.6,,,,,,,,,,,222.5,247.5,262.5,-272.5,262.5,262.5,Single-ply
 D,1,90,Stewart Zachery,M,USA,16,M-T2,87,,,,,,,,,,,170,190,-200,,190,190,Single-ply
 D,1,100,Dave Mansfield,M,USA,65,M-M6,97.3,,,,,,,,,,,235,250,260,-265,260,260,Single-ply
-D,1,100,James Bell,M,USA,55,M-M4,99.7,,,,,,,,,,,225,252.5,,,252.5,252.5,Single-ply
+D,1,100,James Bell #4,M,USA,55,M-M4,99.7,,,,,,,,,,,225,252.5,,,252.5,252.5,Single-ply
 D,1,100,François Chazelle,M,France,73,M-M7,97.1,,,,,,,,,,,215,-230,230,240,230,230,Single-ply
 D,1,100,Brian Birchmeier,M,USA,49,M-M2,99.2,,,,,,,,,,,205,227.5,,,227.5,227.5,Single-ply
 D,1,100,Austin Hickey,M,Ireland,31,M-O,100,,,,,,,,,,,-220,220,,,220,220,Single-ply
