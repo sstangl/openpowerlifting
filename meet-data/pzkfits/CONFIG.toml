@@ -96,6 +96,7 @@
     1602 = ["ExemptWeightClassConsistency"]  # No weightclasses for Masters
     1604 = ["ExemptWeightClassConsistency","ExemptDuplicates"]  # No weightclasses for Masters or Juniors, 1604 and 1605 are two meets held at same place and day
     1605 = ["ExemptWeightClassConsistency","ExemptDuplicates"]  # No weightclasses for Masters or Juniors, 1604 and 1605 are two meets held at same place and day
+    1606 = ["ExemptWeightClassConsistency"]  # Reduced weightclasses for Masters
     1702 = ["ExemptWeightClassConsistency"]  # No weightclasses for Juniors
     1703 = ["ExemptWeightClassConsistency"]  # Reduced weightclasses for Jrs & Masters
     1704 = ["ExemptWeightClassConsistency"]  # Reduced weightclasses for Jrs & Masters
