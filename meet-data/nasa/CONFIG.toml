@@ -89,6 +89,7 @@
     bpmp = {name="bpmp", min=40, max=999, sex='M'} # Masters Pure?
     bpso = {name="bpso", min=0, max=999, sex='M'} # Special olympics
     bphc = {name="bphc", min=0, max=999, sex='M'} # Handicapped
+    bpjhigh = {name="bpjhigh", min=0, max=999, sex='M'} # Bench Press Junior High
 
     wbpopen = {name="wbpopen", min=0, max=999, sex='F'}
     wbpyouth = {name="wbpyouth", min=5, max=12, sex='F'}
